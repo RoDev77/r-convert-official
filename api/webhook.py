@@ -35,6 +35,92 @@ NATIONAL = (
     "qar ron rsd rub sar sdg sek sgd thb tjs tmt try uah usd uzs vnd xdr zar"
 ).split()
 CRYPTO_OUT = "bch bnb btc eos eth link ltc sol ton xlm xrp yfi".split()
+LANGS = [("en", "🇬🇧 English"), ("id", "🇮🇩 Indonesia"), ("es", "🇪🇸 Español"),
+         ("ru", "🇷🇺 Русский"), ("zh", "🇨🇳 中文"), ("ja", "🇯🇵 日本語")]
+STR = {
+ "en": {"settings": "⚙️ Settings\n\nHere you can change the bot behavior for this chat only. If you are a group admin, change it inside the group, not from a private chat.",
+        "cur": "🏦 Primary Currencies Settings\n\nChoose the main currencies to display coin prices in this chat.",
+        "func": "🛠 Functionality Settings\n\nChoose which functions are active in this chat. Useful if the bot does not need to react to every EVM/SOL address and so on.",
+        "lang": "🌐 Language Settings\n\nChoose the bot language for this chat.",
+        "notfound": "Token {x} not found.", "notfound_ex": "Token {x} not found. Example: <code>0.5 BTC</code>",
+        "chart404": "Chart {x} not found.", "added": "Currency {x} added to this chat output.",
+        "price": "Price", "high": "24h High", "low": "24h Low", "vol": "Volume", "hours": "24h",
+        "created": "Account created around {x} (estimate)", "pub404": "{x} not found / not public.",
+        "buy": "Buy USDT", "sell": "Sell USDT",
+        "help1": "Send an amount + symbol and I will convert it instantly:",
+        "commands": "Commands:", "start": "this help", "settings_c": "currencies, functions, language per chat",
+        "chart_c": "48-hour coin chart", "id_c": "your ID / reply / @username",
+        "also": "Also works: calculator <code>2+3*4</code>, paste an EVM/SOL address, <code>18:00 WIB</code>, unix timestamp."},
+ "id": {"settings": "⚙️ Pengaturan\n\nDi sini kamu bisa mengubah perilaku bot untuk chat ini saja. Kalau kamu admin grup, ubah dari dalam grupnya, bukan dari chat pribadi.",
+        "cur": "🏦 Pengaturan Mata Uang Utama\n\nPilih mata uang utama untuk menampilkan harga koin di chat ini.",
+        "func": "🛠 Pengaturan Fungsi\n\nPilih fungsi yang aktif di chat ini. Berguna kalau bot tidak perlu bereaksi ke setiap alamat EVM/SOL dan sebagainya.",
+        "lang": "🌐 Pengaturan Bahasa\n\nPilih bahasa bot untuk chat ini.",
+        "notfound": "Token {x} tidak ditemukan.", "notfound_ex": "Token {x} tidak ditemukan. Contoh: <code>0.5 BTC</code>",
+        "chart404": "Chart {x} tidak ditemukan.", "added": "Mata uang {x} ditambahkan ke output chat ini.",
+        "price": "Harga", "high": "High 24j", "low": "Low 24j", "vol": "Volume", "hours": "24 jam",
+        "created": "Akun dibuat sekitar {x} (perkiraan)", "pub404": "{x} tidak ditemukan / bukan publik.",
+        "buy": "Beli USDT", "sell": "Jual USDT",
+        "help1": "Kirim jumlah + simbol, langsung saya konversikan:",
+        "commands": "Perintah:", "start": "bantuan ini", "settings_c": "mata uang, fungsi, bahasa per chat",
+        "chart_c": "chart koin 48 jam", "id_c": "ID kamu / reply / @username",
+        "also": "Juga bisa: kalkulator <code>2+3*4</code>, tempel alamat EVM/SOL, <code>18:00 WIB</code>, unix timestamp."},
+ "es": {"settings": "⚙️ Ajustes\n\nAquí puedes cambiar el comportamiento del bot solo para este chat.",
+        "cur": "🏦 Monedas principales\n\nElige las monedas para mostrar precios en este chat.",
+        "func": "🛠 Funciones\n\nElige qué funciones están activas en este chat.",
+        "lang": "🌐 Idioma\n\nElige el idioma del bot para este chat.",
+        "notfound": "Token {x} no encontrado.", "notfound_ex": "Token {x} no encontrado. Ejemplo: <code>0.5 BTC</code>",
+        "chart404": "Gráfico {x} no encontrado.", "added": "Moneda {x} añadida a este chat.",
+        "price": "Precio", "high": "Máx 24h", "low": "Mín 24h", "vol": "Volumen", "hours": "24h",
+        "created": "Cuenta creada hacia {x} (estimación)", "pub404": "{x} no encontrado / no público.",
+        "buy": "Comprar USDT", "sell": "Vender USDT",
+        "help1": "Envía una cantidad + símbolo y lo convierto al instante:",
+        "commands": "Comandos:", "start": "esta ayuda", "settings_c": "monedas, funciones, idioma por chat",
+        "chart_c": "gráfico de 48 horas", "id_c": "tu ID / respuesta / @usuario",
+        "also": "También: calculadora <code>2+3*4</code>, direcciones EVM/SOL, <code>18:00 WIB</code>, timestamp unix."},
+ "ru": {"settings": "⚙️ Настройки\n\nЗдесь можно изменить поведение бота только для этого чата.",
+        "cur": "🏦 Основные валюты\n\nВыберите валюты для отображения цен в этом чате.",
+        "func": "🛠 Функции\n\nВыберите активные функции в этом чате.",
+        "lang": "🌐 Язык\n\nВыберите язык бота для этого чата.",
+        "notfound": "Токен {x} не найден.", "notfound_ex": "Токен {x} не найден. Пример: <code>0.5 BTC</code>",
+        "chart404": "График {x} не найден.", "added": "Валюта {x} добавлена в этот чат.",
+        "price": "Цена", "high": "Макс 24ч", "low": "Мин 24ч", "vol": "Объём", "hours": "24ч",
+        "created": "Аккаунт создан около {x} (оценка)", "pub404": "{x} не найден / не публичный.",
+        "buy": "Купить USDT", "sell": "Продать USDT",
+        "help1": "Отправьте сумму + символ, и я мгновенно конвертирую:",
+        "commands": "Команды:", "start": "эта справка", "settings_c": "валюты, функции, язык чата",
+        "chart_c": "график за 48 часов", "id_c": "ваш ID / ответ / @username",
+        "also": "Также: калькулятор <code>2+3*4</code>, адреса EVM/SOL, <code>18:00 WIB</code>, unix timestamp."},
+ "zh": {"settings": "⚙️ 设置\n\n在这里可以更改此聊天中机器人的行为。",
+        "cur": "🏦 主要货币\n\n选择在此聊天中显示价格的货币。",
+        "func": "🛠 功能设置\n\n选择在此聊天中启用的功能。",
+        "lang": "🌐 语言设置\n\n选择此聊天的机器人语言。",
+        "notfound": "未找到代币 {x}。", "notfound_ex": "未找到代币 {x}。示例：<code>0.5 BTC</code>",
+        "chart404": "未找到 {x} 图表。", "added": "货币 {x} 已添加到此聊天。",
+        "price": "价格", "high": "24h 最高", "low": "24h 最低", "vol": "成交量", "hours": "24h",
+        "created": "账户创建于 {x} 年左右（估计）", "pub404": "{x} 未找到 / 非公开。",
+        "buy": "买入 USDT", "sell": "卖出 USDT",
+        "help1": "发送数量 + 符号，我会立即转换：",
+        "commands": "命令：", "start": "此帮助", "settings_c": "每个聊天的货币、功能、语言",
+        "chart_c": "48 小时图表", "id_c": "你的 ID / 回复 / @用户名",
+        "also": "还支持：计算器 <code>2+3*4</code>、EVM/SOL 地址、<code>18:00 WIB</code>、unix 时间戳。"},
+ "ja": {"settings": "⚙️ 設定\n\nこのチャットでのボットの動作を変更できます。",
+        "cur": "🏦 主要通貨\n\nこのチャットで価格を表示する通貨を選んでください。",
+        "func": "🛠 機能設定\n\nこのチャットで有効にする機能を選んでください。",
+        "lang": "🌐 言語設定\n\nこのチャットのボット言語を選んでください。",
+        "notfound": "トークン {x} が見つかりません。", "notfound_ex": "トークン {x} が見つかりません。例：<code>0.5 BTC</code>",
+        "chart404": "{x} のチャートが見つかりません。", "added": "通貨 {x} をこのチャットに追加しました。",
+        "price": "価格", "high": "24h 高値", "low": "24h 安値", "vol": "出来高", "hours": "24h",
+        "created": "アカウント作成は {x} 年頃（推定）", "pub404": "{x} が見つかりません / 非公開です。",
+        "buy": "USDT 購入", "sell": "USDT 売却",
+        "help1": "数量 + シンボルを送るとすぐに変換します：",
+        "commands": "コマンド：", "start": "このヘルプ", "settings_c": "チャットごとの通貨・機能・言語",
+        "chart_c": "48時間チャート", "id_c": "あなたの ID / 返信 / @username",
+        "also": "その他：電卓 <code>2+3*4</code>、EVM/SOL アドレス、<code>18:00 WIB</code>、unix タイムスタンプ。"},
+}
+def T(s, key, **kw):
+    txt = STR.get(s.get("lang", "en"), STR["en"]).get(key) or STR["en"][key]
+    return txt.format(**kw) if kw else txt
+
 FUNCS = [
     ("chart", "chart / c"), ("calculator", "calculator"), ("gas", "gwei / gas"),
     ("quote", "quote stickers"), ("evm", "EVM address checker"),
@@ -45,7 +131,7 @@ DEFAULTS = {
     "fiat": ["usd", "idr"],
     "crypto": ["eth", "btc", "bnb", "sol"],
     "funcs": [k for k, _ in FUNCS],
-    "lang": "id",
+    "lang": "en",
 }
 _mem_settings = {}
 _price_cache = {}
@@ -365,8 +451,7 @@ def settings_keyboard(s, page="menu"):
             [{"text": "🌐 Language Settings", "callback_data": "set:lang"}],
             [{"text": "Delete", "callback_data": "del"}],
         ]
-        text = ("⚙️ Settings\n\nDi sini kamu bisa mengubah perilaku bot untuk chat ini saja. "
-                "Kalau kamu admin grup, ubah dari dalam grupnya, bukan dari chat pribadi.")
+        text = T(s, "settings")
     elif page == "cur":
         rows = [[{"text": "National values", "callback_data": "noop"}]]
         for i in range(0, len(NATIONAL), 4):
@@ -383,39 +468,42 @@ def settings_keyboard(s, page="menu"):
                 for c in CRYPTO_OUT[i:i + 4]
             ])
         rows.append([{"text": "Go back", "callback_data": "set:menu"}])
-        text = ("🏦 Primary Currencies Settings\n\nPilih mata uang utama untuk menampilkan "
-                "harga koin di chat ini.")
+        text = T(s, "cur")
     elif page == "func":
         rows = [[
             {"text": ("✅ " if k in s["funcs"] else "❌ ") + label,
              "callback_data": f"tog:func:{k}"}
         ] for k, label in FUNCS]
         rows.append([{"text": "Go back", "callback_data": "set:menu"}])
-        text = ("🛠 Functionality Settings\n\nPilih fungsi yang aktif di chat ini. "
-                "Berguna kalau bot tidak perlu bereaksi ke setiap alamat EVM/SOL dan sebagainya.")
+        text = T(s, "func")
     else:
-        rows = [[
-            {"text": ("✅ " if s["lang"] == "en" else "") + "en", "callback_data": "lang:en"},
-            {"text": ("✅ " if s["lang"] == "id" else "") + "id", "callback_data": "lang:id"},
-        ], [{"text": "Go back", "callback_data": "set:menu"}]]
-        text = "🌐 Language Settings"
+        rows = []
+        for i in range(0, len(LANGS), 2):
+            rows.append([
+                {"text": ("✅ " if s["lang"] == code else "") + label,
+                 "callback_data": f"lang:{code}"}
+                for code, label in LANGS[i:i + 2]
+            ])
+        rows.append([{"text": "Go back", "callback_data": "set:menu"}])
+        text = T(s, "lang")
     return text, {"inline_keyboard": rows}
 
 
-HELP = (
-    "🔄 <b>R Convert Official</b>\n\n"
-    "Kirim jumlah + simbol, langsung saya konversikan:\n"
-    "<code>0.009934 SOL IDR</code>\n<code>2 ETH</code>\n<code>100000 SHIB</code>\n\n"
-    "Perintah:\n"
-    "/start — bantuan ini\n"
-    "/settings — mata uang, fungsi, bahasa per chat\n"
-    "/c btc — chart koin 48 jam\n"
-    "/id — ID kamu / reply / @username\n"
-    "/gas — gas ETH/BSC/Base/Ink\n\n"
-    "Juga bisa: kalkulator <code>2+3*4</code>, tempel alamat EVM/SOL, "
-    "<code>18:00 WIB</code>, unix timestamp.\n\n"
-    f"🌐 {SITE}"
-)
+def help_text(s):
+    return (
+        "🔄 <b>R Convert Official</b>\n\n"
+        + T(s, "help1") + "\n"
+        "<code>0.009934 SOL IDR</code>\n<code>0.01 BNB TO IDR</code>\n<code>100000 SHIB</code>\n\n"
+        + T(s, "commands") + "\n"
+        "/start — " + T(s, "start") + "\n"
+        "/settings — " + T(s, "settings_c") + "\n"
+        "/c btc — " + T(s, "chart_c") + "\n"
+        "/p btc — " + T(s, "price") + "\n"
+        "/id — " + T(s, "id_c") + "\n"
+        "/gas — gas ETH/BSC/Base/Ink\n\n"
+        + T(s, "also") + "\n\n"
+        f"🌐 {SITE}"
+    )
 
 
 def send(chat_id, text, reply_to=None, markup=None):
@@ -481,7 +569,7 @@ def handle_callback(cb):
             extra = (f"\n\nP2P/IDR (Indodax USDT/IDR Rp{fmt(idr)}):\n"
                      f"{fmt(amount * p * idr)} idr")
             try:
-                for side, label in (("BUY", "Beli USDT"), ("SELL", "Jual USDT")):
+                for side, label in (("BUY", T(s, "buy")), ("SELL", T(s, "sell"))):
                     d = http_json(
                         "https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search",
                         {"asset": "USDT", "fiat": "IDR", "tradeType": side,
@@ -518,7 +606,7 @@ def handle_message(msg):
     if cmd:
         name, arg = cmd.group(1).lower(), cmd.group(3).strip()
         if name in ("start", "help"):
-            send(chat_id, HELP, msg_id if not is_private else None)
+            send(chat_id, help_text(s), msg_id if not is_private else None)
         elif name == "settings":
             t, markup = settings_keyboard(s)
             send(chat_id, t, msg_id, markup)
@@ -530,7 +618,7 @@ def handle_message(msg):
             if code and code not in s["fiat"]:
                 s["fiat"].append(code)
                 save_settings(chat_id, s)
-            send(chat_id, f"Mata uang {code} ditambahkan ke output chat ini.", msg_id)
+            send(chat_id, T(s, "added", x=code), msg_id)
         elif name == "p":
             sym = (arg.split()[0].upper() if arg else "BTC")
             try:
@@ -540,12 +628,12 @@ def handle_message(msg):
                 idr = usdt_idr()
                 send(chat_id,
                      f"<b>{NAMES.get(sym, sym)} ({sym})</b>\n"
-                     f"Harga: {fmt(float(d['lastPrice']))} USDT ({arrow} {fmt(abs(chg))}% 24 jam)\n"
+                     f"{T(s, 'price')}: {fmt(float(d['lastPrice']))} USDT ({arrow} {fmt(abs(chg))}% {T(s, 'hours')})\n"
                      + (f"IDR: Rp{fmt(float(d['lastPrice']) * idr)}\n" if idr else "")
-                     + f"High 24j: {fmt(float(d['highPrice']))} · Low: {fmt(float(d['lowPrice']))}\n"
-                     f"Volume: {fmt(float(d['quoteVolume']))} USDT", msg_id)
+                     + f"{T(s, 'high')}: {fmt(float(d['highPrice']))} · {T(s, 'low')}: {fmt(float(d['lowPrice']))}\n"
+                     f"{T(s, 'vol')}: {fmt(float(d['quoteVolume']))} USDT", msg_id)
             except Exception:
-                send(chat_id, f"Token {sym} tidak ditemukan.", msg_id)
+                send(chat_id, T(s, "notfound", x=sym), msg_id)
         elif name == "gas" and "gas" in s["funcs"]:
             send(chat_id, gas_text(), msg_id)
         elif name == "id":
@@ -555,18 +643,18 @@ def handle_message(msg):
                 if got and got.get("ok"):
                     c = got["result"]
                     send(chat_id, f"ID {arg}: <code>{c['id']}</code>\n"
-                                  f"Tipe: {c.get('type')}", msg_id)
+                                  f"Type: {c.get('type')}", msg_id)
                 else:
-                    send(chat_id, f"{arg} tidak ditemukan / bukan publik.", msg_id)
+                    send(chat_id, T(s, "pub404", x=arg), msg_id)
             elif reply.get("from"):
                 u = reply["from"]
                 send(chat_id, f"ID {u.get('first_name', '')}: <code>{u['id']}</code>\n"
-                              f"Akun dibuat sekitar {id_estimate(u['id'])} (perkiraan)", msg_id)
+                              + T(s, "created", x=id_estimate(u['id'])), msg_id)
             else:
                 u = msg.get("from") or {}
-                send(chat_id, f"ID kamu: <code>{u.get('id')}</code>\n"
-                              f"ID chat ini: <code>{chat_id}</code>\n"
-                              f"Akun dibuat sekitar {id_estimate(u.get('id', 0))} (perkiraan)",
+                send(chat_id, f"Your ID: <code>{u.get('id')}</code>\n"
+                              f"This chat ID: <code>{chat_id}</code>\n"
+                              + T(s, "created", x=id_estimate(u.get('id', 0))),
                      msg_id)
         elif name == "q" and "quote" in s["funcs"]:
             reply = msg.get("reply_to_message") or {}
@@ -623,7 +711,7 @@ def handle_message(msg):
                  convert_keyboard(symbol, amount))
             return
         if is_private:
-            send(chat_id, f"Token {symbol} tidak ditemukan. Contoh: <code>0.5 BTC</code>",
+            send(chat_id, T(s, "notfound_ex", x=symbol),
                  msg_id)
             return
     if "calculator" in s["funcs"]:
@@ -635,7 +723,7 @@ def handle_message(msg):
             except Exception:
                 pass
     if is_private:
-        send(chat_id, HELP)
+        send(chat_id, help_text(s))
 
 
 class handler(BaseHTTPRequestHandler):
