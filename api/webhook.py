@@ -174,7 +174,7 @@ def fmt(n):
     return s.rstrip("0").rstrip(".") if "." in s else s
 
 
-def convert_lines(amount, symbol, settings):
+def convert_lines(amount, symbol, settings, highlight=None):
     if symbol.lower() in NATIONAL or symbol in ("USD", "IDR", "EUR", "GBP", "JPY"):
         rate = fiat_per_usd(symbol)
         if not rate:
@@ -184,11 +184,13 @@ def convert_lines(amount, symbol, settings):
         for code in settings["fiat"]:
             r = fiat_per_usd(code)
             if r and code.upper() != symbol:
-                lines.append(f"{fmt(usd * r)} {code}")
+                arrow = " ⬅️⬅️⬅️" if highlight and code == highlight else ""
+                lines.append(f"{fmt(usd * r)} {code}{arrow}")
         for code in settings["crypto"]:
             cp = price_usdt(code.upper())
             if cp:
-                lines.append(f"{fmt(usd / cp)} {code}")
+                arrow = " ⬅️⬅️⬅️" if highlight and code == highlight else ""
+                lines.append(f"{fmt(usd / cp)} {code}{arrow}")
         return lines
     p = price_usdt(symbol)
     if p is None:
@@ -199,12 +201,13 @@ def convert_lines(amount, symbol, settings):
     for code in settings["fiat"]:
         rate = fiat_per_usd(code)
         if rate:
-            arrow = " ⬅️⬅️⬅️" if code == "idr" else ""
+            arrow = " ⬅️⬅️⬅️" if highlight and code == highlight else ""
             lines.append(f"{fmt(usd * rate)} {code}{arrow}")
     for code in settings["crypto"]:
         cp = price_usdt(code.upper())
         if cp:
-            lines.append(f"{fmt(usd / cp)} {code}")
+            arrow = " ⬅️⬅️⬅️" if highlight and code == highlight else ""
+            lines.append(f"{fmt(usd / cp)} {code}{arrow}")
     return lines
 
 
@@ -598,13 +601,14 @@ def handle_message(msg):
         send(chat_id, gas_text(), msg_id)
         return
     m = re.fullmatch(r"([\d][\d.,]*)\s*(k|rb|ribu|jt|juta|m)?\s*([A-Za-z]{2,15})(?:\s+([A-Za-z]{2,15}))?", text, re.I)
-    amount = symbol = None
+    amount = symbol = highlight = None
     if m:
         try:
             amount = float(m.group(1).replace(",", "."))
             mult = {"k": 1e3, "rb": 1e3, "ribu": 1e3, "jt": 1e6, "juta": 1e6, "m": 1e6}
             amount *= mult.get((m.group(2) or "").lower(), 1)
             symbol = m.group(3).upper()
+            highlight = m.group(4).lower() if m.group(4) else None
         except ValueError:
             amount = None
     if amount is None:
@@ -613,7 +617,7 @@ def handle_message(msg):
             symbol = m2.group(1).upper()
             amount = float(m2.group(2).replace(",", "."))
     if amount is not None and symbol and symbol not in TZMAP:
-        lines = convert_lines(amount, symbol, s)
+        lines = convert_lines(amount, symbol, s, highlight)
         if lines:
             send(chat_id, "<pre>" + "\n".join(lines) + "</pre>\n<i>Real-time price from Binance · automatically updated</i>", msg_id,
                  convert_keyboard(symbol, amount))
