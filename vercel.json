@@ -8,6 +8,10 @@
     {
       "source": "/Image/rconvertofficial.png",
       "destination": "/api/logo"
+    },
+    {
+      "source": "/:symbol([a-zA-Z]{2,15})",
+      "destination": "/?token=:symbol"
     }
   ],
   "cleanUrls": true

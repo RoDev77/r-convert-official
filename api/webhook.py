@@ -20,7 +20,7 @@ BLOB_TOKEN = os.environ.get("BLOB_READ_WRITE_TOKEN", "")
 SITE = "https://rconvertofficial.my.id"
 WIB = timezone(timedelta(hours=7))
 
-NAMES = {
+NAMES = {"KITA": "SwapKita V3",
     "BTC": "Bitcoin", "ETH": "Ethereum", "BNB": "BNB", "SOL": "Solana",
     "XRP": "XRP", "ADA": "Cardano", "DOGE": "Dogecoin", "SHIB": "Shiba Inu",
     "PEPE": "Pepe", "BONK": "Bonk", "SUI": "Sui", "LINK": "Chainlink",
@@ -420,11 +420,23 @@ def gas_text(s=None):
 
 def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48, s=None):
     try:
-        klines = http_json(
-            f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}USDT&interval={interval}&limit={limit}"
-        )
-        closes = [float(k[4]) for k in klines]
-        labels = [datetime.fromtimestamp(k[0] / 1000, WIB).strftime("%d/%m %H:%M") for k in klines]
+        if symbol == "KITA":
+            candles = http_json(
+                "https://launch.gamatiles.com/api/tokens/"
+                "0x11e9285d25d0a379df2ea44dce9804abd8a03333/candles"
+            )
+            eth = price_usdt("ETH") or 0
+            step = max(1, len(candles) // 60)
+            picked = candles[::step]
+            closes = [float(k["close"]) * eth for k in picked]
+            labels = [datetime.fromtimestamp(k["time"], WIB).strftime("%d/%m %H:%M") for k in picked]
+            interval = "All Time"
+        else:
+            klines = http_json(
+                f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}USDT&interval={interval}&limit={limit}"
+            )
+            closes = [float(k[4]) for k in klines]
+            labels = [datetime.fromtimestamp(k[0] / 1000, WIB).strftime("%d/%m %H:%M") for k in klines]
     except Exception:
         tg("sendMessage", {"chat_id": chat_id, "text": T(s or {}, "chart404", x=symbol),
                            "reply_to_message_id": reply_to})
@@ -625,6 +637,69 @@ def send(chat_id, text, reply_to=None, markup=None):
     return tg("sendMessage", payload)
 
 
+
+def top_text():
+    try:
+        data = http_json("https://data-api.binance.vision/api/v3/ticker/24hr")
+        rows = []
+        for d in data:
+            sym = d["symbol"]
+            if not sym.endswith("USDT") or any(x in sym for x in ("UPUSDT", "DOWNUSDT", "BULL", "BEAR")):
+                continue
+            if float(d["quoteVolume"]) < 1000000:
+                continue
+            rows.append((sym[:-4], float(d["priceChangePercent"]), float(d["lastPrice"])))
+        rows.sort(key=lambda r: r[1], reverse=True)
+        lines = ["📈 <b>Top Gainers 24h</b>"]
+        lines += [f"{i}. {s}: ▲ {fmt(c)}% ({fmt(p)} USDT)" for i, (s, c, p) in enumerate(rows[:10], 1)]
+        lines.append("\n📉 <b>Top Losers 24h</b>")
+        lines += [f"{i}. {s}: ▼ {fmt(abs(c))}% ({fmt(p)} USDT)" for i, (s, c, p) in enumerate(rows[-10:][::-1], 1)]
+        return "\n".join(lines)
+    except Exception:
+        return None
+
+
+def fng_text():
+    try:
+        d = http_json("https://api.alternative.me/fng/")
+        item = d["data"][0]
+        v = int(item["value"])
+        bar = "█" * (v // 10) + "░" * (10 - v // 10)
+        return (f"<b>Fear & Greed Index</b>\n"
+                f"<b>{v}/100</b> — {item['value_classification']}\n<code>{bar}</code>")
+    except Exception:
+        return None
+
+
+def info_text(sym):
+    if sym == "KITA":
+        p = price_usdt("KITA")
+        return ("<b>SwapKita V3 (KITA)</b>\nTestnet Token on GAMA (GIWA Sepolia)\n"
+                f"Price: {fmt(p)} USDT\nSupply: 1,000,000,000 KITA\n"
+                "Tile: https://launch.gamatiles.com/tile/0x11e9285d25d0a379df2ea44dce9804abd8a03333")
+    try:
+        found = http_json("https://api.coingecko.com/api/v3/search?query=" + urllib.parse.quote(sym))
+        coins = [c for c in found.get("coins", []) if c["symbol"].upper() == sym]
+        if not coins:
+            return None
+        coin_id = coins[0]["id"]
+        d = http_json(
+            f"https://api.coingecko.com/api/v3/coins/{coin_id}"
+            "?localization=false&tickers=false&community_data=false&developer_data=false")
+        md = d["market_data"]
+        def money(x):
+            return f"${x:,.0f}" if x else "-"
+        return (f"<b>{d['name']} ({sym})</b>\n"
+                f"Rank: #{d.get('market_cap_rank') or '-'}\n"
+                f"Price: {fmt(md['current_price']['usd'])} USDT\n"
+                f"Market Cap: {money(md['market_cap']['usd'])}\n"
+                f"Circulating Supply: {md['circulating_supply']:,.0f} {sym}\n"
+                f"Total Supply: {(md.get('total_supply') or 0):,.0f} {sym}\n"
+                f"All-Time High: {fmt(md['ath']['usd'])} USDT")
+    except Exception:
+        return None
+
+
 def handle_callback(cb):
     data = cb.get("data") or ""
     msg = cb.get("message") or {}
@@ -743,6 +818,16 @@ def handle_message(msg):
                      f"{T(s, 'vol')}: {fmt(float(d['quoteVolume']))} USDT", msg_id)
             except Exception:
                 send(chat_id, T(s, "notfound", x=sym), msg_id)
+        elif name == "top":
+            got = top_text()
+            send(chat_id, got or T(s, "notfound", x="top"), msg_id)
+        elif name in ("fng", "feargreed", "fear"):
+            got = fng_text()
+            send(chat_id, got or T(s, "notfound", x="fng"), msg_id)
+        elif name == "info":
+            sym = (arg.split()[0].upper() if arg else "BTC")
+            got = info_text(sym)
+            send(chat_id, got or T(s, "notfound", x=sym), msg_id)
         elif name == "gas" and "gas" in s["funcs"]:
             send(chat_id, gas_text(s), msg_id)
         elif name == "id":

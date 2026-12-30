@@ -1072,6 +1072,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                 R Convert Official
             </div>
             <span class="brand-live"><span class="pulse-dot"></span> LIVE</span>
+            <span class="brand-live" id="fngBadge" title="Fear & Greed Index" style="display:none"></span>
         </div>
 
         <!-- Gainers / Losers ticker strip -->
@@ -2426,6 +2427,12 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
             console.log('R Convert Official (Binance live via /api/ticker, kurs IDR live via /api/idr) loaded!');
         }
 
+        fetch('https://api.alternative.me/fng/').then(r => r.json()).then(d => {
+            const item = d.data[0];
+            const badge = document.getElementById('fngBadge');
+            badge.textContent = 'Fear & Greed: ' + item.value + ' · ' + item.value_classification;
+            badge.style.display = '';
+        }).catch(() => {});
         init();
     </script>
 </body>
