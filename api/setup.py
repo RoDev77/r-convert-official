@@ -43,8 +43,8 @@ class handler(BaseHTTPRequestHandler):
             self._send(502, f"setWebhook gagal: {e}")
             return
         for method, payload in (
-            ("setMyDescription", {"description": "Bot konversi kripto R Convert Official. Kirim 0.009934 SOL IDR di grup atau chat pribadi, bot membalas konversi usd/idr/eth/btc/bnb/sol. /settings untuk mata uang per chat, /c btc untuk chart, /id, /gas. Web: rconvertofficial.my.id"}),
-            ("setMyShortDescription", {"short_description": "Konversi kripto otomatis: 0.5 BTC, 100000 SHIB, 100000 IDR"}),
+            ("setMyDescription", {"description": "R Convert Official crypto converter bot. Send 0.009934 SOL IDR in a group or private chat and get instant conversions in usd/idr/eth/btc/bnb/sol. /settings for per-chat currencies, /c btc for charts, /id, /gas. Web: rconvertofficial.my.id"}),
+            ("setMyShortDescription", {"short_description": "Instant crypto conversion: 0.5 BTC, 100000 SHIB, 100000 IDR"}),
         ):
             try:
                 reqx = urllib.request.Request(
@@ -59,13 +59,13 @@ class handler(BaseHTTPRequestHandler):
         cmds = json.dumps(
             {
                 "commands": [
-                    {"command": "start", "description": "Mulai / contoh pakai"},
+                    {"command": "start", "description": "Start / how to use"},
                     {"command": "settings", "description": "output currencies, language and triggers settings"},
                     {"command": "c", "description": "chart of coin (/c btc)"},
                     {"command": "id", "description": "show id and creation date (/id @username)"},
                     {"command": "gas", "description": "gas ETH/BSC/Base/Ink"},
-                    {"command": "p", "description": "harga koin (/p btc)"},
-                    {"command": "help", "description": "Bantuan"},
+                    {"command": "p", "description": "coin price (/p btc)"},
+                    {"command": "help", "description": "Help"},
                 ]
             }
         ).encode("utf-8")
