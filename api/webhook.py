@@ -258,10 +258,20 @@ def price_usdt(symbol):
     if hit and now - hit[1] < 20:
         return hit[0]
     try:
-        d = http_json(
-            f"https://data-api.binance.vision/api/v3/ticker/price?symbol={symbol}USDT"
-        )
-        p = float(d["price"])
+        if symbol == "KITA":
+            g = http_json(
+                "https://launch.gamatiles.com/api/tokens/"
+                "0x11e9285d25d0a379df2ea44dce9804abd8a03333"
+            )
+            eth = http_json(
+                "https://data-api.binance.vision/api/v3/ticker/price?symbol=ETHUSDT"
+            )
+            p = float(g["price"]) * float(eth["price"])
+        else:
+            d = http_json(
+                f"https://data-api.binance.vision/api/v3/ticker/price?symbol={symbol}USDT"
+            )
+            p = float(d["price"])
     except Exception:
         return None
     _price_cache[symbol] = (p, now)
