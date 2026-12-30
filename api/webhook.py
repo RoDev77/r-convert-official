@@ -175,6 +175,21 @@ def fmt(n):
 
 
 def convert_lines(amount, symbol, settings):
+    if symbol.lower() in NATIONAL or symbol in ("USD", "IDR", "EUR", "GBP", "JPY"):
+        rate = fiat_per_usd(symbol)
+        if not rate:
+            return None
+        usd = amount / rate
+        lines = [f"{fmt(amount)} {symbol.lower()}:"]
+        for code in settings["fiat"]:
+            r = fiat_per_usd(code)
+            if r and code.upper() != symbol:
+                lines.append(f"{fmt(usd * r)} {code}")
+        for code in settings["crypto"]:
+            cp = price_usdt(code.upper())
+            if cp:
+                lines.append(f"{fmt(usd / cp)} {code}")
+        return lines
     p = price_usdt(symbol)
     if p is None:
         return None
@@ -184,7 +199,8 @@ def convert_lines(amount, symbol, settings):
     for code in settings["fiat"]:
         rate = fiat_per_usd(code)
         if rate:
-            lines.append(f"{fmt(usd * rate)} {code}")
+            arrow = " ⬅️⬅️⬅️" if code == "idr" else ""
+            lines.append(f"{fmt(usd * rate)} {code}{arrow}")
     for code in settings["crypto"]:
         cp = price_usdt(code.upper())
         if cp:
@@ -256,10 +272,10 @@ def gas_text():
     return "\n".join(lines)
 
 
-def chart_photo(chat_id, symbol, reply_to=None):
+def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48):
     try:
         klines = http_json(
-            f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}USDT&interval=1h&limit=48"
+            f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}USDT&interval={interval}&limit={limit}"
         )
         closes = [float(k[4]) for k in klines]
         labels = [datetime.fromtimestamp(k[0] / 1000, WIB).strftime("%d/%m %H:%M") for k in klines]
@@ -281,6 +297,12 @@ def chart_photo(chat_id, symbol, reply_to=None):
     arrow = "▲" if change >= 0 else "▼"
     tg("sendPhoto", {
         "chat_id": chat_id, "photo": url, "reply_to_message_id": reply_to,
+        "reply_markup": {"inline_keyboard": [[
+            {"text": "1H", "callback_data": f"chart:{symbol}:1h:48"},
+            {"text": "4H", "callback_data": f"chart:{symbol}:4h:42"},
+            {"text": "1D", "callback_data": f"chart:{symbol}:1d:30"},
+            {"text": "Delete", "callback_data": "del"},
+        ]]},
         "caption": f"{NAMES.get(symbol, symbol)} ({symbol}): {fmt(closes[-1])} USDT "
                    f"({arrow} {fmt(abs(change))}% 48 jam)",
     })
@@ -416,6 +438,10 @@ def handle_callback(cb):
         return
     if data == "noop":
         return
+    if data.startswith("chart:"):
+        _, sym, interval, limit = data.split(":")
+        chart_photo(chat_id, sym, None, interval, int(limit))
+        return
     s = load_settings(chat_id)
     if data.startswith("set:"):
         text, markup = settings_keyboard(s, data.split(":", 1)[1])
@@ -451,6 +477,19 @@ def handle_callback(cb):
         if p and idr:
             extra = (f"\n\nP2P/IDR (Indodax USDT/IDR Rp{fmt(idr)}):\n"
                      f"{fmt(amount * p * idr)} idr")
+            try:
+                for side, label in (("BUY", "Beli USDT"), ("SELL", "Jual USDT")):
+                    d = http_json(
+                        "https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search",
+                        {"asset": "USDT", "fiat": "IDR", "tradeType": side,
+                         "page": 1, "rows": 1, "payTypes": [], "publisherType": None},
+                    )
+                    adv = (d.get("data") or [{}])[0].get("adv") or {}
+                    price = float(adv.get("price") or 0)
+                    if price:
+                        extra += f"\nBinance P2P {label}: Rp{fmt(price)}/USDT = {fmt(amount * p * price)} idr"
+            except Exception:
+                pass
         old = msg.get("text") or ""
         if "P2P/IDR" not in old:
             tg("editMessageText", {
@@ -483,6 +522,27 @@ def handle_message(msg):
         elif name == "c" and "chart" in s["funcs"]:
             sym = (arg.split()[0].upper() if arg else "BTC")
             chart_photo(chat_id, sym, msg_id)
+        elif name == "add_rare_currency":
+            code = arg.strip().lower()
+            if code and code not in s["fiat"]:
+                s["fiat"].append(code)
+                save_settings(chat_id, s)
+            send(chat_id, f"Mata uang {code} ditambahkan ke output chat ini.", msg_id)
+        elif name == "p":
+            sym = (arg.split()[0].upper() if arg else "BTC")
+            try:
+                d = http_json(f"https://data-api.binance.vision/api/v3/ticker/24hr?symbol={sym}USDT")
+                chg = float(d["priceChangePercent"])
+                arrow = "▲" if chg >= 0 else "▼"
+                idr = usdt_idr()
+                send(chat_id,
+                     f"<b>{NAMES.get(sym, sym)} ({sym})</b>\n"
+                     f"Harga: {fmt(float(d['lastPrice']))} USDT ({arrow} {fmt(abs(chg))}% 24 jam)\n"
+                     + (f"IDR: Rp{fmt(float(d['lastPrice']) * idr)}\n" if idr else "")
+                     + f"High 24j: {fmt(float(d['highPrice']))} · Low: {fmt(float(d['lowPrice']))}\n"
+                     f"Volume: {fmt(float(d['quoteVolume']))} USDT", msg_id)
+            except Exception:
+                send(chat_id, f"Token {sym} tidak ditemukan.", msg_id)
         elif name == "gas" and "gas" in s["funcs"]:
             send(chat_id, gas_text(), msg_id)
         elif name == "id":
@@ -537,12 +597,14 @@ def handle_message(msg):
     if low in ("gas", "gwei") and "gas" in s["funcs"]:
         send(chat_id, gas_text(), msg_id)
         return
-    m = re.fullmatch(r"([\d][\d.,]*)\s*([A-Za-z]{2,15})(?:\s+([A-Za-z]{2,15}))?", text)
+    m = re.fullmatch(r"([\d][\d.,]*)\s*(k|rb|ribu|jt|juta|m)?\s*([A-Za-z]{2,15})(?:\s+([A-Za-z]{2,15}))?", text, re.I)
     amount = symbol = None
     if m:
         try:
             amount = float(m.group(1).replace(",", "."))
-            symbol = m.group(2).upper()
+            mult = {"k": 1e3, "rb": 1e3, "ribu": 1e3, "jt": 1e6, "juta": 1e6, "m": 1e6}
+            amount *= mult.get((m.group(2) or "").lower(), 1)
+            symbol = m.group(3).upper()
         except ValueError:
             amount = None
     if amount is None:
@@ -589,7 +651,29 @@ class handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length) if length else b"{}"
         try:
             update = json.loads(raw.decode())
-            if update.get("callback_query"):
+            if update.get("inline_query"):
+                iq = update["inline_query"]
+                q = (iq.get("query") or "").strip()
+                results = []
+                m = re.fullmatch(r"([\d][\d.,]*)\s*([A-Za-z]{2,15})(?:\s+([A-Za-z]{2,15}))?", q)
+                if m:
+                    amt = float(m.group(1).replace(",", "."))
+                    sym = m.group(2).upper()
+                    lines = convert_lines(amt, sym, load_settings(iq["from"]["id"]))
+                    if lines:
+                        results.append({
+                            "type": "article", "id": "1",
+                            "title": f"{fmt(amt)} {sym} = {lines[1] if len(lines) > 1 else ''}",
+                            "description": " · ".join(lines[1:4]),
+                            "input_message_content": {
+                                "message_text": "<pre>" + "\n".join(lines) + "</pre>",
+                                "parse_mode": "HTML",
+                            },
+                            "reply_markup": convert_keyboard(sym, amt),
+                        })
+                tg("answerInlineQuery", {"inline_query_id": iq["id"], "results": results,
+                                         "cache_time": 10})
+            elif update.get("callback_query"):
                 handle_callback(update["callback_query"])
             elif update.get("message"):
                 handle_message(update["message"])

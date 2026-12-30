@@ -42,6 +42,19 @@ class handler(BaseHTTPRequestHandler):
         except Exception as e:
             self._send(502, f"setWebhook gagal: {e}")
             return
+        for method, payload in (
+            ("setMyDescription", {"description": "Bot konversi kripto R Convert Official. Kirim 0.009934 SOL IDR di grup atau chat pribadi, bot membalas konversi usd/idr/eth/btc/bnb/sol. /settings untuk mata uang per chat, /c btc untuk chart, /id, /gas. Web: rconvertofficial.my.id"}),
+            ("setMyShortDescription", {"short_description": "Konversi kripto otomatis: 0.5 BTC, 100000 SHIB, 100000 IDR"}),
+        ):
+            try:
+                reqx = urllib.request.Request(
+                    f"https://api.telegram.org/bot{BOT_TOKEN}/{method}",
+                    data=json.dumps(payload).encode(),
+                    headers={"Content-Type": "application/json"},
+                )
+                urllib.request.urlopen(reqx, timeout=10).read()
+            except Exception:
+                pass
         # set bot commands too (best effort)
         cmds = json.dumps(
             {
@@ -51,6 +64,7 @@ class handler(BaseHTTPRequestHandler):
                     {"command": "c", "description": "chart of coin (/c btc)"},
                     {"command": "id", "description": "show id and creation date (/id @username)"},
                     {"command": "gas", "description": "gas ETH/BSC/Base/Ink"},
+                    {"command": "p", "description": "harga koin (/p btc)"},
                     {"command": "help", "description": "Bantuan"},
                 ]
             }
