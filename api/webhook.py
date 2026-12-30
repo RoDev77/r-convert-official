@@ -600,7 +600,7 @@ def handle_message(msg):
     if low in ("gas", "gwei") and "gas" in s["funcs"]:
         send(chat_id, gas_text(), msg_id)
         return
-    m = re.fullmatch(r"([\d][\d.,]*)\s*(k|rb|ribu|jt|juta|m)?\s*([A-Za-z]{2,15})(?:\s+([A-Za-z]{2,15}))?", text, re.I)
+    m = re.fullmatch(r"([\d][\d.,]*)\s*(k|rb|ribu|jt|juta|m)?\s*([A-Za-z]{2,15})(?:\s+(?:to|ke)\s+([A-Za-z]{2,15})|\s+([A-Za-z]{2,15}))?", text, re.I)
     amount = symbol = highlight = None
     if m:
         try:
@@ -608,7 +608,7 @@ def handle_message(msg):
             mult = {"k": 1e3, "rb": 1e3, "ribu": 1e3, "jt": 1e6, "juta": 1e6, "m": 1e6}
             amount *= mult.get((m.group(2) or "").lower(), 1)
             symbol = m.group(3).upper()
-            highlight = m.group(4).lower() if m.group(4) else None
+            highlight = (m.group(4) or m.group(5) or "").lower() or None
         except ValueError:
             amount = None
     if amount is None:
