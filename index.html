@@ -1506,11 +1506,21 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                 const d = await r.json();
                 const priceEth = parseFloat(d.price) || 0;
                 if (eth > 0 && priceEth > 0) {
+                    let hi = priceEth, lo = priceEth, vol = 0;
+                    try {
+                        const cr = await fetch('https://launch.gamatiles.com/api/tokens/0x11e9285d25d0a379df2ea44dce9804abd8a03333/candles');
+                        const candles = await cr.json();
+                        candles.forEach(k => {
+                            if (k.high > hi) hi = k.high;
+                            if (k.low > 0 && k.low < lo) lo = k.low;
+                            vol += parseFloat(k.volume) || 0;
+                        });
+                    } catch (e) {}
                     tokens.unshift({
                         symbol: 'KITA',
                         name: 'SwapKita V3', note: 'Testnet Token on GAMA',
                         price: priceEth * eth,
-                        changePercent: 0, high: priceEth * eth, low: priceEth * eth, quoteVolume: 0
+                        changePercent: 0, high: hi * eth, low: lo * eth, quoteVolume: vol * eth
                     });
                 }
             } catch (e) {}
@@ -1842,7 +1852,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                     const res = await fetch('https://launch.gamatiles.com/api/tokens/0x11e9285d25d0a379df2ea44dce9804abd8a03333/candles');
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     const raw = await res.json();
-                    closes = raw.slice(-48).map(k => parseFloat(k.close)).filter(v => !isNaN(v));
+                    closes = raw.map(k => parseFloat(k.close)).filter(v => !isNaN(v));
                 } else {
                     const res = await fetch(`/api/klines?symbol=${symbol}USDT`);
                     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1879,6 +1889,8 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                 <polyline points="${linePoints}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></polyline>
             `;
             sparklineWrap.style.display = 'block';
+            const lbl = sparklineWrap.querySelector('.sparkline-label');
+            if (lbl) lbl.textContent = (selectedToken && selectedToken.symbol === 'KITA') ? 'All Time' : '1 Days';
         }
 
         // ================================================================
@@ -1959,6 +1971,10 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
             changePill.textContent = (isUp ? '▲ ' : '▼ ') + Math.abs(token.changePercent || 0).toFixed(2) + '%';
             changePill.className = 'change-pill ' + (isUp ? 'positive' : 'negative');
 
+            const allTime = token.symbol === 'KITA';
+            document.getElementById('statHighLabel').textContent = allTime ? 'All Time High' : '1D High';
+            document.getElementById('statLowLabel').textContent = allTime ? 'All Time Low' : '1D Low';
+            document.getElementById('statVolumeLabel').textContent = allTime ? 'All Time Volume' : '1D Volume';
             statHigh.textContent = formatCurrency(token.high, 'USDT');
             statLow.textContent = formatCurrency(token.low, 'USDT');
             statVolume.textContent = '$' + formatCompactNumber(token.quoteVolume);
