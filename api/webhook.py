@@ -350,8 +350,8 @@ def sol_check(addr):
         return None
 
 
-def gas_text():
-    lines = ["⛽ Gas sekarang:"]
+def gas_text(s=None):
+    lines = ["⛽ Gas sekarang:" if s and s.get("lang") == "id" else "⛽ Current gas:"]
     for name, url, sym in EVM_CHAINS:
         try:
             gwei = int(rpc(url, "eth_gasPrice", []), 16) / 1e9
@@ -361,7 +361,7 @@ def gas_text():
     return "\n".join(lines)
 
 
-def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48):
+def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48, s=None):
     try:
         klines = http_json(
             f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}USDT&interval={interval}&limit={limit}"
@@ -369,7 +369,7 @@ def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48):
         closes = [float(k[4]) for k in klines]
         labels = [datetime.fromtimestamp(k[0] / 1000, WIB).strftime("%d/%m %H:%M") for k in klines]
     except Exception:
-        tg("sendMessage", {"chat_id": chat_id, "text": f"Chart {symbol} tidak ditemukan.",
+        tg("sendMessage", {"chat_id": chat_id, "text": T(s or {}, "chart404", x=symbol),
                            "reply_to_message_id": reply_to})
         return
     change = (closes[-1] / closes[0] - 1) * 100 if closes[0] else 0
@@ -380,7 +380,7 @@ def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48):
             "borderColor": "#16c784" if change >= 0 else "#ea3943",
             "pointRadius": 0, "borderWidth": 2,
         }]},
-        "options": {"title": {"display": True, "text": f"{symbol}/USDT 48 jam"}},
+        "options": {"title": {"display": True, "text": f"{symbol}/USDT"}},
     }
     url = "https://quickchart.io/chart?w=900&h=500&c=" + urllib.parse.quote(json.dumps(cfg))
     arrow = "▲" if change >= 0 else "▼"
@@ -393,7 +393,7 @@ def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48):
             {"text": "Delete", "callback_data": "del"},
         ]]},
         "caption": f"{NAMES.get(symbol, symbol)} ({symbol}): {fmt(closes[-1])} USDT "
-                   f"({arrow} {fmt(abs(change))}% 48 jam)",
+                   f"({arrow} {fmt(abs(change))}% · {interval})",
     })
 
 
@@ -555,7 +555,7 @@ def handle_callback(cb):
         return
     if data.startswith("chart:"):
         _, sym, interval, limit = data.split(":")
-        chart_photo(chat_id, sym, None, interval, int(limit))
+        chart_photo(chat_id, sym, None, interval, int(limit), load_settings(chat_id))
         return
     s = load_settings(chat_id)
     if data.startswith("set:"):
@@ -636,7 +636,7 @@ def handle_message(msg):
             send(chat_id, t, msg_id, markup)
         elif name == "c" and "chart" in s["funcs"]:
             sym = (arg.split()[0].upper() if arg else "BTC")
-            chart_photo(chat_id, sym, msg_id)
+            chart_photo(chat_id, sym, msg_id, s=s)
         elif name == "add_rare_currency":
             code = arg.strip().lower()
             if code and code not in s["fiat"]:
@@ -659,7 +659,7 @@ def handle_message(msg):
             except Exception:
                 send(chat_id, T(s, "notfound", x=sym), msg_id)
         elif name == "gas" and "gas" in s["funcs"]:
-            send(chat_id, gas_text(), msg_id)
+            send(chat_id, gas_text(s), msg_id)
         elif name == "id":
             reply = msg.get("reply_to_message") or {}
             if arg.startswith("@"):
@@ -710,7 +710,7 @@ def handle_message(msg):
                                  m.group(3).upper()), msg_id)
         return
     if low in ("gas", "gwei") and "gas" in s["funcs"]:
-        send(chat_id, gas_text(), msg_id)
+        send(chat_id, gas_text(s), msg_id)
         return
     m = re.fullmatch(r"([\d][\d.,]*)\s*(k|rb|ribu|jt|juta|m)?\s*([A-Za-z]{2,15})(?:\s+(?:to|ke)\s+([A-Za-z]{2,15})|\s+([A-Za-z]{2,15}))?", text, re.I)
     amount = symbol = highlight = None
