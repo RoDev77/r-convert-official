@@ -358,7 +358,8 @@ def convert_keyboard(symbol, amount):
         "inline_keyboard": [
             [{
                 "text": NAMES.get(symbol, symbol),
-                "url": f"https://www.binance.com/en/trade/{symbol}_USDT",
+                "url": ("https://launch.gamatiles.com/tile/0x11e9285d25d0a379df2ea44dce9804abd8a03333"
+                        if symbol == "KITA" else f"https://www.binance.com/en/trade/{symbol}_USDT"),
             }],
             [
                 {"text": "Delete", "callback_data": "del"},
