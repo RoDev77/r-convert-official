@@ -44,7 +44,7 @@ class handler(BaseHTTPRequestHandler):
             return
         for method, payload in (
             ("setMyDescription", {"description": "R Convert Official crypto converter bot. Send 0.009934 SOL IDR in a group or private chat and get instant conversions in usd/idr/eth/btc/bnb/sol. /settings for per-chat currencies, /c btc for charts, /id, /gas. Web: rconvertofficial.my.id"}),
-            ("setMyShortDescription", {"short_description": "Instant crypto conversion: 0.5 BTC, 100000 SHIB, 100000 IDR"}),
+            ("setMyShortDescription", {"short_description": "Real-time crypto conversion, powered by Binance."}),
         ):
             try:
                 reqx = urllib.request.Request(
