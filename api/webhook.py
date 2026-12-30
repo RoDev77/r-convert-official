@@ -489,42 +489,70 @@ def settings_keyboard(s, page="menu"):
     return text, {"inline_keyboard": rows}
 
 
+HELP_I18N = {
+    "en": ("Welcome. This bot converts crypto instantly in private chats and groups, "
+           "with live prices from Binance and IDR rates from Indodax.",
+           "How to use", "send an amount and a symbol:", "Features",
+           ["Conversion to USD, IDR, ETH, BTC, BNB, SOL and more",
+            "Binance P2P and Indodax prices",
+            "Coin charts, 24-hour stats, gas tracker",
+            "Calculator, EVM/SOL address checker, time zone converter",
+            "Per-chat currency, function, and language settings"]),
+    "id": ("Selamat datang. Bot ini mengonversi kripto secara instan di chat pribadi maupun grup, "
+           "dengan harga live dari Binance dan kurs IDR dari Indodax.",
+           "Cara pakai", "kirim jumlah dan simbol:", "Fitur",
+           ["Konversi USD, IDR, ETH, BTC, BNB, SOL dan lainnya",
+            "Harga P2P Binance dan Indodax",
+            "Chart koin, harga 24 jam, gas tracker",
+            "Kalkulator, cek alamat EVM/SOL, konversi zona waktu",
+            "Pengaturan mata uang, fungsi, dan bahasa per chat"]),
+    "es": ("Bienvenido. Este bot convierte cripto al instante en chats privados y grupos, "
+           "con precios en vivo de Binance y tasas IDR de Indodax.",
+           "Cómo usar", "envía una cantidad y un símbolo:", "Funciones",
+           ["Conversión a USD, IDR, ETH, BTC, BNB, SOL y más",
+            "Precios P2P de Binance e Indodax",
+            "Gráficos, estadísticas de 24 horas, rastreador de gas",
+            "Calculadora, verificador de direcciones EVM/SOL, zonas horarias",
+            "Monedas, funciones e idioma por chat"]),
+    "ru": ("Добро пожаловать. Этот бот мгновенно конвертирует криптовалюту в личных чатах и группах "
+           "по живым ценам Binance и курсу IDR Indodax.",
+           "Как пользоваться", "отправьте сумму и символ:", "Возможности",
+           ["Конвертация в USD, IDR, ETH, BTC, BNB, SOL и другие",
+            "Цены Binance P2P и Indodax",
+            "Графики, статистика за 24 часа, трекер газа",
+            "Калькулятор, проверка адресов EVM/SOL, часовые пояса",
+            "Валюты, функции и язык для каждого чата"]),
+    "zh": ("欢迎使用。本机器人可在私聊和群组中即时转换加密货币，"
+           "价格实时来自 Binance，IDR 汇率来自 Indodax。",
+           "使用方法", "发送数量和符号：", "功能",
+           ["转换为 USD、IDR、ETH、BTC、BNB、SOL 等",
+            "Binance P2P 和 Indodax 价格",
+            "币种图表、24 小时统计、Gas 追踪",
+            "计算器、EVM/SOL 地址查询、时区转换",
+            "每个聊天的货币、功能和语言设置"]),
+    "ja": ("ようこそ。このボットはプライベートチャットやグループで暗号資産を即座に変換します。"
+           "価格は Binance のリアルタイム、IDR レートは Indodax から取得します。",
+           "使い方", "数量とシンボルを送信してください：", "機能",
+           ["USD、IDR、ETH、BTC、BNB、SOL などへ変換",
+            "Binance P2P と Indodax の価格",
+            "コインチャート、24時間統計、ガス追跡",
+            "電卓、EVM/SOL アドレス確認、タイムゾーン変換",
+            "チャットごとの通貨・機能・言語設定"]),
+}
+
+
 def help_text(s):
-    lang = s.get("lang", "en")
-    if lang == "id":
-        return (
-            "🔄 <b>R Convert Official</b>\n"
-            "<i>Real-time price from Binance · automatically updated</i>\n\n"
-            "Selamat datang. Bot ini mengonversi kripto secara instan di chat pribadi maupun grup, "
-            "dengan harga live dari Binance dan kurs IDR dari Indodax.\n\n"
-            "<b>Cara pakai</b> — kirim jumlah dan simbol:\n"
-            "<code>0.009934 SOL IDR</code>\n"
-            "<code>0.01 BNB TO IDR</code>\n"
-            "<code>100000 SHIB</code>\n\n"
-            "<b>Fitur</b>\n"
-            "• Konversi USD, IDR, ETH, BTC, BNB, SOL dan lainnya\n"
-            "• Harga P2P Binance dan Indodax\n"
-            "• Chart koin, harga 24 jam, gas tracker\n"
-            "• Kalkulator, cek alamat EVM/SOL, konversi zona waktu\n"
-            "• Pengaturan mata uang, fungsi, dan bahasa per chat\n\n"
-            f"🌐 Website: {SITE}\n"
-            "🤖 Bot: @rconvertofficialbot"
-        )
+    welcome, how, how2, feats, items = HELP_I18N.get(s.get("lang", "en"), HELP_I18N["en"])
     return (
         "🔄 <b>R Convert Official</b>\n"
         "<i>Real-time price from Binance · automatically updated</i>\n\n"
-        "Welcome. This bot converts crypto instantly in private chats and groups, "
-        "with live prices from Binance and IDR rates from Indodax.\n\n"
-        "<b>How to use</b> — send an amount and a symbol:\n"
+        + welcome + "\n\n"
+        f"<b>{how}</b> — {how2}\n"
         "<code>0.009934 SOL IDR</code>\n"
         "<code>0.01 BNB TO IDR</code>\n"
         "<code>100000 SHIB</code>\n\n"
-        "<b>Features</b>\n"
-        "• Conversion to USD, IDR, ETH, BTC, BNB, SOL and more\n"
-        "• Binance P2P and Indodax prices\n"
-        "• Coin charts, 24-hour stats, gas tracker\n"
-        "• Calculator, EVM/SOL address checker, time zone converter\n"
-        "• Per-chat currency, function, and language settings\n\n"
+        f"<b>{feats}</b>\n"
+        + "\n".join("• " + i for i in items) + "\n\n"
         f"🌐 Website: {SITE}\n"
         "🤖 Bot: @rconvertofficialbot"
     )
