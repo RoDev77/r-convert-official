@@ -161,7 +161,7 @@ def tg(method, payload):
 def load_settings(chat_id):
     if chat_id in _mem_settings:
         return _mem_settings[chat_id]
-    s = None
+    s = firestore_load(chat_id)
     if BLOB_TOKEN:
         try:
             lst = http_json(
@@ -184,6 +184,7 @@ def load_settings(chat_id):
 
 def save_settings(chat_id, s):
     _mem_settings[chat_id] = s
+    firestore_save(chat_id, s)
     if BLOB_TOKEN:
         try:
             req = urllib.request.Request(
@@ -201,6 +202,51 @@ def save_settings(chat_id, s):
             urllib.request.urlopen(req, timeout=8).read()
         except Exception:
             pass
+
+
+def _firestore_doc(chat_id):
+    raw = os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON")
+    if not raw:
+        return None, None
+    try:
+        info = json.loads(raw)
+        from google.oauth2 import service_account
+        import google.auth.transport.requests
+        creds = service_account.Credentials.from_service_account_info(
+            info, scopes=["https://www.googleapis.com/auth/datastore"])
+        creds.refresh(google.auth.transport.requests.Request())
+        base = (f"https://firestore.googleapis.com/v1/projects/{info['project_id']}"
+                f"/databases/(default)/documents/rconvert_settings/{chat_id}")
+        return base, {"Authorization": f"Bearer {creds.token}"}
+    except Exception:
+        return None, None
+
+
+def firestore_load(chat_id):
+    base, headers = _firestore_doc(chat_id)
+    if not base:
+        return None
+    try:
+        d = http_json(base, headers=headers)
+        return json.loads(d["fields"]["data"]["stringValue"])
+    except Exception:
+        return None
+
+
+def firestore_save(chat_id, s):
+    base, headers = _firestore_doc(chat_id)
+    if not base:
+        return
+    try:
+        req = urllib.request.Request(
+            base + "?updateMask.fieldPaths=data",
+            data=json.dumps({"fields": {"data": {"stringValue": json.dumps(s)}}}).encode(),
+            method="PATCH",
+            headers={**headers, "Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=8).read()
+    except Exception:
+        pass
 
 
 def price_usdt(symbol):
