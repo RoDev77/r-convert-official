@@ -950,6 +950,117 @@
             .results { grid-template-columns: 1fr; margin-top: 0; }
             .result-card.wide { grid-column: auto; }
         }
+/* R Convert Official — Tema Mewah (onyx & champagne) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bn-bg: #08070A;
+  --bn-bg-elevated: #15120F;
+  --bn-bg-card: #100E0D;
+  --bn-bg-input: #171412;
+  --bn-border: #332B20;
+  --bn-border-soft: #241F19;
+  --bn-text: #F3EBDD;
+  --bn-text-secondary: #B5A995;
+  --bn-text-tertiary: #857B6B;
+  --bn-yellow: #D8B676;
+  --bn-yellow-dim: #A67C3D;
+  --bn-green: #3FBF8F;
+  --bn-green-bg: rgba(63,191,143,.11);
+  --bn-red: #E0606A;
+  --bn-red-bg: rgba(224,96,106,.11);
+  --bn-radius-sm: 12px;
+  --gold: linear-gradient(115deg, #8C6630 0%, #E9CF97 35%, #B98F4C 60%, #F6E4B8 82%, #96702F 100%);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background:
+    radial-gradient(900px 420px at 50% -160px, rgba(216,182,118,.17), transparent 65%),
+    radial-gradient(600px 500px at 100% 100%, rgba(120,80,30,.12), transparent 65%),
+    var(--bn-bg);
+  background-attachment: fixed;
+}
+
+.topbar { padding-bottom: 20px; }
+.brand { font: 700 25px var(--serif); letter-spacing: .3px; gap: 12px; }
+.brand-live { border-color: rgba(216,182,118,.35); color: var(--bn-yellow); background: transparent; }
+
+.card {
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, #14110F, #0D0B0B) padding-box,
+    linear-gradient(150deg, rgba(246,228,184,.7), rgba(150,112,47,.15) 35%, rgba(150,112,47,.12) 70%, rgba(216,182,118,.55)) border-box;
+  box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 80px rgba(216,182,118,.06);
+}
+.card-subtitle { font: 500 16px var(--serif); color: var(--bn-text-secondary); padding-bottom: 14px; border-bottom: 1px solid var(--bn-border-soft); }
+
+.search-container input, .amount-input input { background: #0B0A09; }
+.amount-input input { font: 600 28px var(--serif); font-variant-numeric: lining-nums; }
+.popular-tokens .pill, .quick-amounts button { background: transparent; font-weight: 600; letter-spacing: .3px; }
+.popular-tokens .pill:hover, .quick-amounts button:hover { background: rgba(216,182,118,.1); }
+.token-list, .share-menu { border-color: rgba(216,182,118,.3); }
+.token-item:hover, .share-menu-item:hover, .refresh-btn:hover, .copy-btn:hover { background: rgba(216,182,118,.09); }
+
+.ticker-card {
+  border: 1px solid transparent;
+  border-radius: 18px;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, #1D1813 0%, #100E0C 55%, #19140F 100%) padding-box,
+    linear-gradient(135deg, rgba(233,207,151,.6), rgba(150,112,47,.1) 45%, rgba(233,207,151,.35)) border-box;
+  box-shadow: inset 0 1px 0 rgba(246,228,184,.08), 0 18px 40px rgba(0,0,0,.4);
+}
+.token-avatar { box-shadow: 0 0 0 1px #08070A, 0 0 0 3px rgba(216,182,118,.55); }
+.token-name { font: 700 21px var(--serif); }
+.ticker-price { font: 700 32px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.stat-label { text-transform: none; font-size: 11px; letter-spacing: 0; }
+.stat-value, .range-bar-labels, .item-price { font-family: 'Manrope', sans-serif; font-variant-numeric: tabular-nums; }
+.range-bar-track { height: 3px; background: var(--gold); opacity: .75; }
+.range-bar-marker { background: #F6E4B8; box-shadow: 0 0 10px rgba(246,228,184,.8); }
+.change-btn { border-color: rgba(216,182,118,.35); color: var(--bn-yellow); }
+
+.convert-btn {
+  background: var(--gold);
+  background-size: 220% 100%;
+  color: #1A1206;
+  letter-spacing: .5px;
+  transition: background-position .6s ease, box-shadow .2s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 28px rgba(166,124,61,.25);
+}
+.convert-btn:hover:not(:disabled) { background-position: 100% 0; box-shadow: 0 14px 34px rgba(216,182,118,.35); }
+
+.result-card { background: linear-gradient(180deg, #181411, #0F0D0C); padding: 20px 14px; border-color: var(--bn-border); }
+.result-card::before { content: ""; position: absolute; top: -1px; left: 22%; right: 22%; height: 1px; background: linear-gradient(90deg, transparent, #E9CF97, transparent); }
+.result-card .label { text-transform: none; letter-spacing: .2px; font-size: 12px; font-weight: 600; color: var(--bn-text-secondary); }
+.result-card .value { font: 700 31px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.result-card .value.usdt { color: #F3EBDD; }
+.result-card .value.idr { color: #E9CF97; }
+.result-card .value.eur { color: #CFC6B4; }
+.result-card .rate-info { font-family: 'Manrope', sans-serif; }
+
+.gl-strip { background: transparent; border-width: 1px 0; border-color: rgba(216,182,118,.22); border-radius: 0; }
+.history-header span { text-transform: none; font: 700 17px var(--serif); letter-spacing: 0; }
+.history-item { background: transparent; border-width: 0 0 1px; border-radius: 0; }
+.alert-active { background: rgba(216,182,118,.09); border-color: rgba(216,182,118,.35); }
+
+button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .ticker-card { padding: 14px; }
+  .ticker-main { flex-wrap: wrap; }
+  .ticker-info { flex-basis: calc(100% - 60px); }
+  .ticker-main > button:first-of-type { margin-left: auto; }
+  .ticker-price { font-size: 28px; }
+  .result-card .value { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
     </style>
 </head>
 <body>
