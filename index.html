@@ -941,14 +941,14 @@
             .card {
                 display: grid;
                 grid-template-columns: 1.05fr .95fr;
-                column-gap: 28px;
+                column-gap: 28px; row-gap: 14px; align-content: start;
                 align-items: start;
                 padding: 26px 28px;
             }
             .card-subtitle { grid-column: 1 / -1; }
             .search-container, .token-list-container, .popular-tokens,
             .ticker-card, .amount-input, .convert-btn, .error { grid-column: 1; }
-            .results { grid-column: 2; grid-row: 2 / span 4; align-self: stretch; }
+            .results { grid-column: 2; grid-row: 2; }
             .loading { grid-column: 2; }
             .info-bar { grid-column: 2; }
             .api-status { grid-column: 2; }
