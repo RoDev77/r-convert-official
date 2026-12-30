@@ -27,7 +27,7 @@ class handler(BaseHTTPRequestHandler):
             {
                 "url": webhook_url,
                 "secret_token": WEBHOOK_SECRET,
-                "allowed_updates": ["message"],
+                "allowed_updates": ["message", "callback_query", "inline_query"],
                 "drop_pending_updates": True,
             }
         ).encode("utf-8")
