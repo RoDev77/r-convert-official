@@ -893,6 +893,45 @@
             .result-card .value { font-size: 18px; }
             .ticker-price { font-size: 18px; }
         }
+
+        /* ===== POLISH 30 Des 2026 ===== */
+        body {
+            background:
+                radial-gradient(600px 300px at 50% -80px, rgba(252,213,53,.14), transparent 60%),
+                radial-gradient(500px 260px at 110% 10%, rgba(14,203,129,.08), transparent 60%),
+                radial-gradient(500px 300px at -10% 90%, rgba(252,213,53,.05), transparent 60%),
+                var(--bn-bg);
+            background-attachment: fixed;
+        }
+        .app { max-width: 480px; animation: fadeUp .5s ease both; }
+        @keyframes fadeUp { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform:none;} }
+        .brand { font-size: 17px; }
+        .brand img { filter: drop-shadow(0 2px 8px rgba(252,213,53,.35)); }
+        .brand-live { backdrop-filter: blur(8px); background: rgba(24,26,32,.7); }
+        .card {
+            background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 40%), var(--bn-bg-card);
+            border: 1px solid rgba(252,213,53,.14);
+            border-radius: 20px;
+            box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+        }
+        .result-card, .ticker-stat {
+            border-radius: 14px;
+            transition: transform .15s ease, border-color .15s ease;
+        }
+        .result-card:hover { transform: translateY(-2px); border-color: rgba(252,213,53,.35); }
+        input, select, button { transition: border-color .15s ease, box-shadow .15s ease, transform .1s ease; }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--bn-yellow) !important;
+            box-shadow: 0 0 0 3px rgba(252,213,53,.18);
+        }
+        button:active { transform: scale(.98); }
+        ::selection { background: rgba(252,213,53,.35); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: #2B3139; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3a424d; }
+        .fav-pill, .gainer-item, .loser-item { transition: background .15s ease, transform .15s ease; }
+        .fav-pill:hover { transform: translateY(-1px); }
     </style>
 </head>
 <body>
