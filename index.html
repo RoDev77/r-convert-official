@@ -1219,7 +1219,25 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                 </div>
                 <div class="result-card wide">
                     <button class="copy-btn" data-copy-target="eurResult" title="Salin">⧉</button>
-                    <div class="label">EUR (Live from Binance)</div>
+                    <div class="label"><select id="fiatSelect" aria-label="Pilih mata uang" style="background:transparent;border:none;color:inherit;font:inherit;cursor:pointer;text-align:center;outline:none">
+                        <option value="EUR">EUR (Euro)</option>
+                        <option value="SGD">SGD (Singapore Dollar)</option>
+                        <option value="JPY">JPY (Japanese Yen)</option>
+                        <option value="GBP">GBP (British Pound)</option>
+                        <option value="AUD">AUD (Australian Dollar)</option>
+                        <option value="CNY">CNY (Chinese Yuan)</option>
+                        <option value="HKD">HKD (Hong Kong Dollar)</option>
+                        <option value="KRW">KRW (South Korean Won)</option>
+                        <option value="MYR">MYR (Malaysian Ringgit)</option>
+                        <option value="THB">THB (Thai Baht)</option>
+                        <option value="PHP">PHP (Philippine Peso)</option>
+                        <option value="VND">VND (Vietnamese Dong)</option>
+                        <option value="INR">INR (Indian Rupee)</option>
+                        <option value="AED">AED (UAE Dirham)</option>
+                        <option value="SAR">SAR (Saudi Riyal)</option>
+                        <option value="CHF">CHF (Swiss Franc)</option>
+                        <option value="CAD">CAD (Canadian Dollar)</option>
+                    </select> ▾</div>
                     <div class="value eur" id="eurResult">-</div>
                     <div class="rate-info" id="eurRate">1 EUR = - USDT</div>
                 </div>
@@ -1406,6 +1424,41 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
         const alertCancelBtn = document.getElementById('alertCancelBtn');
         const eurResult = document.getElementById('eurResult');
         const eurRate = document.getElementById('eurRate');
+        const FIAT_SYMBOLS = {EUR:'€',SGD:'S$',JPY:'¥',GBP:'£',AUD:'A$',CNY:'¥',HKD:'HK$',KRW:'₩',MYR:'RM',THB:'฿',PHP:'₱',VND:'₫',INR:'₹',AED:'د.إ',SAR:'ر.س',CHF:'CHF ',CAD:'C$'};
+        let fiatRates = null;
+        let selectedFiat = localStorage.getItem('rconvert_fiat') || 'EUR';
+        const fiatSelect = document.getElementById('fiatSelect');
+        if (fiatSelect) fiatSelect.value = selectedFiat;
+        async function loadFiatRates() {
+            try {
+                const r = await fetch('https://open.er-api.com/v6/latest/USD');
+                const d = await r.json();
+                if (d && d.rates) fiatRates = d.rates;
+            } catch (e) {}
+        }
+        loadFiatRates();
+        function renderFiatResult(usdtEquivalent) {
+            const code = selectedFiat;
+            const sym = FIAT_SYMBOLS[code] || (code + ' ');
+            if (code === 'EUR' && eurUsdtRate) {
+                eurResult.textContent = sym + formatCurrency(usdtEquivalent / eurUsdtRate, 'USDT').replace('$', '');
+                eurRate.textContent = `1 EUR = ${formatCurrency(eurUsdtRate, 'USDT')}`;
+            } else if (fiatRates && fiatRates[code]) {
+                const rate = fiatRates[code];
+                eurResult.textContent = sym + formatCurrency(usdtEquivalent * rate, 'USDT').replace('$', '');
+                eurRate.textContent = `1 USDT = ${sym}${rate.toLocaleString('en-US', {maximumFractionDigits: 4})}`;
+            } else {
+                eurResult.textContent = '-';
+                eurRate.textContent = code + ' is not available.';
+            }
+        }
+        if (fiatSelect) fiatSelect.addEventListener('change', async () => {
+            selectedFiat = fiatSelect.value;
+            localStorage.setItem('rconvert_fiat', selectedFiat);
+            if (!fiatRates) await loadFiatRates();
+            if (lastConversion) renderFiatResult(lastConversion.reverseMode ? lastConversion.amount : lastConversion.primaryValue);
+        });
+
         const shareBtn = document.getElementById('shareBtn');
         const shareMenu = document.getElementById('shareMenu');
         const shareNativeBtn = document.getElementById('shareNative');
@@ -1965,13 +2018,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
 
             idrResult.textContent = formatCurrency(idrValue, 'IDR');
 
-            if (eurUsdtRate) {
-                eurResult.textContent = formatCurrency(usdtEquivalent / eurUsdtRate, 'USDT').replace('$', '€');
-                eurRate.textContent = `1 EUR = ${formatCurrency(eurUsdtRate, 'USDT')}`;
-            } else {
-                eurResult.textContent = '-';
-                eurRate.textContent = 'EUR is not available.';
-            }
+            renderFiatResult(usdtEquivalent);
 
             errorMessage.classList.remove('show');
 
