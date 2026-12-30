@@ -1127,6 +1127,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                             <span class="token-name" id="selectedTokenName">-</span>
                             <span class="token-symbol" id="selectedTokenSymbol"></span>
                         </div>
+                        <div id="tokenNote" style="display:none;font-size:11px;color:var(--bn-yellow);letter-spacing:.4px;margin-top:1px"></div>
                         <div class="ticker-price-row">
                             <span class="ticker-price" id="tickerPrice">$-</span>
                             <span class="change-pill" id="changePill">-</span>
@@ -1507,7 +1508,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                 if (eth > 0 && priceEth > 0) {
                     tokens.unshift({
                         symbol: 'KITA',
-                        name: 'SwapKita V3 — Testnet Token on GAMA',
+                        name: 'SwapKita V3', note: 'Testnet Token on GAMA',
                         price: priceEth * eth,
                         changePercent: 0, high: priceEth * eth, low: priceEth * eth, quoteVolume: 0
                     });
@@ -1836,10 +1837,18 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
         async function loadSparkline(symbol) {
             sparklineWrap.style.display = 'none';
             try {
-                const res = await fetch(`/api/klines?symbol=${symbol}USDT`);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const raw = await res.json();
-                const closes = raw.map(k => parseFloat(k[4])).filter(v => !isNaN(v));
+                let closes;
+                if (symbol === 'KITA') {
+                    const res = await fetch('https://launch.gamatiles.com/api/tokens/0x11e9285d25d0a379df2ea44dce9804abd8a03333/candles');
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const raw = await res.json();
+                    closes = raw.slice(-48).map(k => parseFloat(k.close)).filter(v => !isNaN(v));
+                } else {
+                    const res = await fetch(`/api/klines?symbol=${symbol}USDT`);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const raw = await res.json();
+                    closes = raw.map(k => parseFloat(k[4])).filter(v => !isNaN(v));
+                }
                 if (closes.length < 2) return;
                 renderSparkline(closes);
             } catch (err) {
@@ -1936,8 +1945,11 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
             tokenAvatarIconLayer.style.display = 'flex'; // reset in case previous token's icon failed
             tokenAvatarIcon.dataset.fallback = '0';
             tokenAvatarIcon.onerror = function () { handleIconError(tokenAvatarIcon, token.symbol); };
-            tokenAvatarIcon.src = getIconUrl(token.symbol);
+            tokenAvatarIcon.src = token.symbol === 'KITA' ? '/api/kita-logo' : getIconUrl(token.symbol);
             selectedTokenName.textContent = token.name;
+            const noteEl = document.getElementById('tokenNote');
+            if (token.note) { noteEl.textContent = token.note; noteEl.style.display = 'block'; }
+            else { noteEl.style.display = 'none'; }
             selectedTokenSymbol.textContent = `(${token.symbol})`;
 
             tickerPrice.textContent = formatCurrency(token.price, 'USDT');
