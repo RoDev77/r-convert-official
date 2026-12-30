@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R Convert Crypto</title>
+    <meta name="description" content="R CONVERT OFFICIAL">
+    <meta name="keywords" content="rconvert, crypto, rconvertofficial, convert">
+    <meta name="author" content="R STUDIO LAB">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="R CONVERT">
+    <meta property="og:description" content="R CONVERT OFFICIAL">
+    <meta property="og:image" content="https://rconvertofficial.my.id/Image/rconvertofficial.png">
+    <meta property="og:url" content="https://rconvertofficial.my.id">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="R CONVERT OFFICIAL">
+    <meta name="twitter:description" content="R CONVERT OFFICIAL">
+    <link rel="icon" type="image/png" href="/Image/rconvertofficial.png">
+    <link rel="canonical" href="https://rconvertofficial.my.id/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bn-bg: #0B0E11;
+            --bn-bg-elevated: #14171C;
+            --bn-bg-card: #181A20;
+            --bn-bg-input: #1E2329;
+            --bn-border: #2B3139;
+            --bn-border-soft: #23262C;
+            --bn-text: #EAECEF;
+            --bn-text-secondary: #848E9C;
+            --bn-text-tertiary: #5E6673;
+            --bn-yellow: #FCD535;
+            --bn-yellow-dim: #F0B90B;
+            --bn-green: #0ECB81;
+            --bn-green-bg: rgba(14, 203, 129, 0.12);
+            --bn-red: #F6465D;
+            --bn-red-bg: rgba(246, 70, 93, 0.12);
+            --bn-radius: 16px;
+            --bn-radius-sm: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background:
+                radial-gradient(circle at 15% -10%, rgba(252, 213, 53, 0.08), transparent 40%),
+                radial-gradient(circle at 100% 0%, rgba(14, 203, 129, 0.06), transparent 35%),
+                var(--bn-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 32px 16px;
+            color: var(--bn-text);
+        }
+
+        .app {
+            width: 100%;
+            max-width: 460px;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: -0.2px;
+        }
+
+        .brand-mark {
+            width: 24px;
+            height: 24px;
+            background: var(--bn-yellow);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        .brand-mark span {
+            transform: rotate(-45deg);
+            font-size: 13px;
+        }
+
+        .brand-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--bn-bg-card);
+            border: 1px solid var(--bn-border);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--bn-text-secondary);
+            letter-spacing: 0.4px;
+        }
+
+        .brand-live .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bn-green);
+            box-shadow: 0 0 0 0 rgba(14, 203, 129, 0.6);
+            animation: pulseRing 1.8s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(14, 203, 129, 0.55); }
+            70% { box-shadow: 0 0 0 6px rgba(14, 203, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 203, 129, 0); }
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--bn-bg-card);
+            border: 1px solid var(--bn-border-soft);
+            border-radius: var(--bn-radius);
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-subtitle {
+            color: var(--bn-text-tertiary);
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-subtitle .src {
+            color: var(--bn-yellow);
+            font-weight: 600;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-container { position: relative; margin-bottom: 12px; }
+
+        .search-container input {
+            width: 100%;
+            padding: 13px 44px 13px 16px;
+            border: 1px solid var(--bn-border);
+            border-radius: var(--bn-radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 500;
+            background: var(--bn-bg-input);
+            color: var(--bn-text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-container input::placeholder { color: var(--bn-text-tertiary); }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--bn-yellow);
+            box-shadow: 0 0 0 3px rgba(252, 213, 53, 0.12);
+        }
+
+        .search-container .search-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--bn-text-tertiary);
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--bn-border);
+            padding: 2px 6px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+
+        /* ===== TOKEN LIST ===== */
+        .token-list-container { position: relative; margin-bottom: 14px; }
+
+        .token-list {
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid var(--bn-border);
+            border-radius: var(--bn-radius-sm);
+            background: var(--bn-bg-elevated);
+            display: none;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+        }
+
+        .token-list.show { display: block; }
+
+        .token-list::-webkit-scrollbar { width: 5px; }
+        .token-list::-webkit-scrollbar-track { background: transparent; }
+        .token-list::-webkit-scrollbar-thumb { background: var(--bn-border); border-radius: 10px; }
+
+        .token-item {
+            padding: 9px 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.15s ease;
+            border-bottom: 1px solid var(--bn-border-soft);
+        }
+
+        .token-item:hover { background: rgba(252, 213, 53, 0.06); }
+        .token-item:last-child { border-bottom: none; }
+
+        .token-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+        .mini-avatar {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #0B0E11;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .token-item-text { display: flex; flex-direction: column; min-width: 0; }
+        .token-item-text .name { font-weight: 600; font-size: 13px; color: var(--bn-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .token-item-text .symbol { color: var(--bn-text-tertiary); font-size: 11px; font-weight: 500; }
+
+        .token-item-right { text-align: right; flex-shrink: 0; }
+        .item-price { display: block; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; color: var(--bn-text); }
+        .item-change { display: block; font-size: 11px; font-weight: 700; margin-top: 1px; }
+        .item-change.positive { color: var(--bn-green); }
+        .item-change.negative { color: var(--bn-red); }
+
+        .no-results { padding: 28px; text-align: center; color: var(--bn-text-tertiary); font-weight: 500; font-size: 13px; }
+
+        /* ===== POPULAR PILLS ===== */
+        .popular-tokens { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+
+        .popular-tokens .pill {
+            padding: 5px 12px;
+            background: var(--bn-bg-input);
+            border: 1px solid var(--bn-border);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--bn-text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .popular-tokens .pill:hover {
+            border-color: var(--bn-yellow);
+            color: var(--bn-yellow);
+        }
+
+        /* ===== TICKER CARD ===== */
+        .ticker-card {
+            background: var(--bn-bg-input);
+            border: 1px solid var(--bn-border);
+            border-radius: var(--bn-radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .ticker-main { display: flex; align-items: center; gap: 12px; }
+
+        .token-avatar {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: #0B0E11;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        /* Real token icon layered over the colored letter avatar. If the
+           icon fails to load (unlisted/very new token), onerror hides this
+           layer so the colored initial underneath shows instead. */
+        .avatar-icon-layer {
+            position: absolute;
+            inset: 0;
+            background: #F5F5F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-icon-layer img {
+            width: 68%;
+            height: 68%;
+            object-fit: contain;
+        }
+
+        .ticker-info { flex: 1; min-width: 0; }
+
+        .ticker-name-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 3px; }
+        .token-name { font-weight: 700; font-size: 15px; color: var(--bn-text); }
+        .token-symbol { color: var(--bn-text-tertiary); font-size: 12px; font-weight: 500; }
+
+        .ticker-price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .ticker-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--bn-text);
+            padding: 1px 4px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .change-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .change-pill.positive { color: var(--bn-green); background: var(--bn-green-bg); }
+        .change-pill.negative { color: var(--bn-red); background: var(--bn-red-bg); }
+
+        .change-btn {
+            background: transparent;
+            border: 1px solid var(--bn-border);
+            color: var(--bn-text-secondary);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            font-family: inherit;
+        }
+
+        .change-btn:hover { border-color: var(--bn-yellow); color: var(--bn-yellow); }
+
+        @keyframes flashUp {
+            0% { background-color: rgba(14, 203, 129, 0.35); }
+            100% { background-color: transparent; }
+        }
+        @keyframes flashDown {
+            0% { background-color: rgba(246, 70, 93, 0.35); }
+            100% { background-color: transparent; }
+        }
+        .flash-up { animation: flashUp 0.9s ease-out; }
+        .flash-down { animation: flashDown 0.9s ease-out; }
+
+        .ticker-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--bn-border-soft);
+        }
+
+        .stat { display: flex; flex-direction: column; gap: 2px; }
+        .stat-label { font-size: 10px; color: var(--bn-text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+        .stat-value { font-size: 12px; font-weight: 700; color: var(--bn-text); font-family: 'JetBrains Mono', monospace; }
+
+        .range-bar-wrap { margin-top: 12px; }
+
+        .range-bar-track {
+            position: relative;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--bn-red), var(--bn-yellow-dim), var(--bn-green));
+            opacity: 0.55;
+        }
+
+        .range-bar-marker {
+            position: absolute;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--bn-text);
+            border: 2px solid var(--bn-bg-input);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: left 0.3s ease;
+        }
+
+        .range-bar-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 10px;
+            color: var(--bn-text-tertiary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== AMOUNT ===== */
+        .amount-input { margin-bottom: 16px; }
+
+        .amount-input label {
+            font-weight: 600;
+            color: var(--bn-text-secondary);
+            font-size: 12px;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .amount-input input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--bn-border);
+            border-radius: var(--bn-radius-sm);
+            font-size: 19px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bn-bg-input);
+            color: var(--bn-text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .amount-input input:focus {
+            outline: none;
+            border-color: var(--bn-yellow);
+            box-shadow: 0 0 0 3px rgba(252, 213, 53, 0.12);
+        }
+
+        .quick-amounts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+        .quick-amounts button {
+            padding: 6px 13px;
+            border: 1px solid var(--bn-border);
+            border-radius: 20px;
+            background: var(--bn-bg-input);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--bn-text-secondary);
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .quick-amounts button:hover { border-color: var(--bn-yellow); color: var(--bn-yellow); }
+
+        /* ===== CONVERT BUTTON ===== */
+        .convert-btn {
+            background: linear-gradient(135deg, var(--bn-yellow), var(--bn-yellow-dim));
+            color: #0B0E11;
+            border: none;
+            padding: 15px;
+            border-radius: var(--bn-radius-sm);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .convert-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(252, 213, 53, 0.28);
+        }
+
+        .convert-btn:active:not(:disabled) { transform: translateY(0); }
+
+        .convert-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ===== RESULTS ===== */
+        .results { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        .result-card {
+            background: var(--bn-bg-input);
+            border-radius: var(--bn-radius-sm);
+            padding: 16px 14px;
+            text-align: center;
+            border: 1px solid var(--bn-border);
+            transition: border-color 0.2s ease;
+            position: relative;
+        }
+
+        .result-card:hover { border-color: var(--bn-border); }
+
+        .result-card .label {
+            color: var(--bn-text-tertiary);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+        }
+
+        .result-card .value {
+            font-size: 19px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--bn-text);
+            margin-top: 7px;
+            word-break: break-all;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .result-card .value.usdt { color: #26A17B; }
+        .result-card .value.idr { color: #F0A0A0; }
+
+        .result-card .rate-info { font-size: 11px; color: var(--bn-text-tertiary); margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+        .result-card .rate-note { font-size: 9px; color: var(--bn-text-tertiary); margin-top: 2px; opacity: 0.7; }
+
+        /* ===== MISC ===== */
+        .loading { text-align: center; color: var(--bn-text-tertiary); font-size: 13px; margin-top: 12px; }
+
+        .loading .spinner { display: inline-block; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .error {
+            background: var(--bn-red-bg);
+            border: 1px solid rgba(246, 70, 93, 0.3);
+            color: var(--bn-red);
+            padding: 11px 16px;
+            border-radius: var(--bn-radius-sm);
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 12px;
+            display: none;
+        }
+
+        .error.show { display: block; }
+
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--bn-border-soft);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .info-bar .last-update { color: var(--bn-text-tertiary); font-size: 11px; display: flex; align-items: center; }
+        .info-bar .token-count { color: var(--bn-text-tertiary); font-size: 11px; background: var(--bn-bg-input); padding: 3px 10px; border-radius: 20px; }
+
+        .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+        .status-dot.online { background: var(--bn-green); }
+        .status-dot.offline { background: var(--bn-red); }
+        .status-dot.loading { background: var(--bn-yellow-dim); animation: pulseOpacity 1s infinite; }
+        @keyframes pulseOpacity { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        .api-status { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 10px; color: var(--bn-text-tertiary); align-items: center; }
+        .api-status .api-item { display: flex; align-items: center; gap: 5px; }
+        .api-status .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+        .api-status .dot.green { background: var(--bn-green); }
+        .api-status .dot.yellow { background: var(--bn-yellow-dim); }
+        .api-status .dot.red { background: var(--bn-red); }
+
+        .refresh-btn {
+            background: transparent;
+            border: none;
+            color: var(--bn-yellow);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            transition: background 0.2s ease;
+            font-family: inherit;
+        }
+
+        .refresh-btn:hover { background: rgba(252, 213, 53, 0.08); }
+
+        /* ===== SHARE MENU ===== */
+        .share-menu-wrap { position: relative; display: inline-flex; }
+
+        .share-menu {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            right: 0;
+            background: var(--bn-bg-elevated);
+            border: 1px solid var(--bn-border);
+            border-radius: var(--bn-radius-sm);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            min-width: 190px;
+            z-index: 1200;
+        }
+
+        .share-menu.show { display: flex; }
+
+        .share-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            background: none;
+            border: none;
+            color: var(--bn-text);
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            transition: background 0.15s ease;
+        }
+
+        .share-menu-item:hover { background: rgba(252, 213, 53, 0.08); }
+
+        .share-menu-item .sm-icon {
+            font-size: 15px;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .share-menu-divider {
+            height: 1px;
+            background: var(--bn-border-soft);
+            margin: 4px 2px;
+        }
+
+        /* ===== GAINERS / LOSERS STRIP ===== */
+        .gl-strip {
+            overflow: hidden;
+            margin-bottom: 14px;
+            border: 1px solid var(--bn-border-soft);
+            border-radius: var(--bn-radius-sm);
+            background: var(--bn-bg-card);
+            padding: 9px 0;
+        }
+
+        .gl-track {
+            display: flex;
+            width: max-content;
+            gap: 22px;
+            padding: 0 16px;
+            animation: glScroll 30s linear infinite;
+        }
+
+        .gl-strip:hover .gl-track { animation-play-state: paused; }
+
+        @keyframes glScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .gl-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .gl-item .gl-sym { color: var(--bn-text); font-family: 'Inter', sans-serif; font-weight: 700; }
+        .gl-item .gl-chg { font-family: 'JetBrains Mono', monospace; }
+        .gl-item.up .gl-chg { color: var(--bn-green); }
+        .gl-item.down .gl-chg { color: var(--bn-red); }
+
+        .gl-tag {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 5px;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+        }
+        .gl-tag.gainers { background: var(--bn-green-bg); color: var(--bn-green); }
+        .gl-tag.losers { background: var(--bn-red-bg); color: var(--bn-red); }
+
+        /* ===== FAVORITES ===== */
+        .fav-star {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 17px;
+            line-height: 1;
+            color: var(--bn-text-tertiary);
+            padding: 4px;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .fav-star:hover { transform: scale(1.15); }
+        .fav-star.active { color: var(--bn-yellow); }
+
+        .mini-fav-star {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--bn-text-tertiary);
+            padding: 2px 0 2px 8px;
+            flex-shrink: 0;
+        }
+        .mini-fav-star.active { color: var(--bn-yellow); }
+
+        /* ===== SWAP MODE ===== */
+        .amount-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+        .amount-label-row label { margin-bottom: 0; }
+
+        .swap-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bn-bg-input);
+            border: 1px solid var(--bn-border);
+            color: var(--bn-text-secondary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+        .swap-mode-btn:hover { border-color: var(--bn-yellow); color: var(--bn-yellow); }
+
+        /* ===== COPY BUTTON ===== */
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: transparent;
+            border: none;
+            color: var(--bn-text-tertiary);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 5px;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+        .copy-btn:hover { color: var(--bn-yellow); background: rgba(252, 213, 53, 0.08); }
+        .copy-btn.copied { color: var(--bn-green); }
+
+        /* ===== HISTORY ===== */
+        .history-section {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--bn-border-soft);
+        }
+        .history-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .history-header span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--bn-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .history-clear {
+            background: none;
+            border: none;
+            color: var(--bn-text-tertiary);
+            font-size: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+        .history-clear:hover { color: var(--bn-red); }
+
+        .history-list { display: flex; flex-direction: column; gap: 6px; }
+        .history-empty { color: var(--bn-text-tertiary); font-size: 11px; text-align: center; padding: 10px 0; }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bn-bg-input);
+            border: 1px solid var(--bn-border-soft);
+            border-radius: 8px;
+            padding: 8px 11px;
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+            gap: 8px;
+        }
+        .history-item:hover { border-color: var(--bn-yellow); }
+        .history-item .hi-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+        .history-item .hi-main { font-size: 12px; font-weight: 700; color: var(--bn-text); font-family: 'JetBrains Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .history-item .hi-sub { font-size: 10px; color: var(--bn-text-tertiary); }
+        .history-item .hi-time { font-size: 10px; color: var(--bn-text-tertiary); font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+
+        /* ===== SPARKLINE (24h trend) ===== */
+        .sparkline-wrap { position: relative; margin-top: 10px; display: none; }
+        .sparkline-wrap svg { width: 100%; height: 44px; display: block; }
+        .sparkline-label {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 9px;
+            color: var(--bn-text-tertiary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== PRICE ALERT ===== */
+        .alert-panel {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--bn-border-soft);
+        }
+        .alert-row { display: flex; gap: 8px; }
+        .alert-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 12px;
+            border: 1px solid var(--bn-border);
+            border-radius: var(--bn-radius-sm);
+            background: var(--bn-bg-elevated);
+            color: var(--bn-text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+        .alert-row input:focus { outline: none; border-color: var(--bn-yellow); }
+        .alert-set-btn {
+            background: var(--bn-bg-elevated);
+            border: 1px solid var(--bn-yellow-dim);
+            color: var(--bn-yellow);
+            padding: 0 14px;
+            border-radius: var(--bn-radius-sm);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            flex-shrink: 0;
+        }
+        .alert-set-btn:hover { background: rgba(252, 213, 53, 0.1); }
+        .alert-active {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            background: rgba(252, 213, 53, 0.08);
+            border: 1px solid rgba(252, 213, 53, 0.3);
+            border-radius: var(--bn-radius-sm);
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--bn-yellow);
+        }
+        .alert-cancel-btn {
+            background: none;
+            border: none;
+            color: var(--bn-yellow);
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 0 0 0 8px;
+        }
+
+        /* ===== EUR WIDE RESULT CARD ===== */
+        .result-card.wide { grid-column: 1 / -1; }
+        .result-card .value.eur { color: #6FA8DC; }
+
+        @media (max-width: 480px) {
+            body { padding: 16px 10px; }
+            .card { padding: 16px; }
+            .ticker-stats { gap: 4px; }
+            .results { grid-template-columns: 1fr; }
+            .result-card .value { font-size: 18px; }
+            .ticker-price { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="brand">
+                <span class="brand-mark"><span>◆</span></span>
+                R Convert Official
+            </div>
+            <span class="brand-live"><span class="pulse-dot"></span> LIVE</span>
+        </div>
+
+        <!-- Gainers / Losers ticker strip -->
+        <div class="gl-strip" id="glStrip" style="display:none;">
+            <div class="gl-track" id="glTrack"></div>
+        </div>
+
+        <div class="card">
+            <p class="card-subtitle">Real-time price from <span class="src">Binance</span> · automatically updated</p>
+
+            <!-- Search -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search tokens (BTC, ETH, SOL, PEPE, ...)" autocomplete="off">
+                <span class="search-icon">⌘K</span>
+            </div>
+
+            <!-- Token List -->
+            <div class="token-list-container">
+                <div class="token-list" id="tokenList"></div>
+            </div>
+
+            <!-- Favorite Tokens (only shown once user has favorites) -->
+            <div class="popular-tokens" id="favoritePills" style="display:none;"></div>
+
+            <!-- Popular Tokens -->
+            <div class="popular-tokens" id="popularTokens">
+                <span class="pill" data-symbol="BTC">BTC</span>
+                <span class="pill" data-symbol="ETH">ETH</span>
+                <span class="pill" data-symbol="BNB">BNB</span>
+                <span class="pill" data-symbol="XRP">XRP</span>
+                <span class="pill" data-symbol="SOL">SOL</span>
+                <span class="pill" data-symbol="ADA">ADA</span>
+                <span class="pill" data-symbol="DOGE">DOGE</span>
+                <span class="pill" data-symbol="SHIB">SHIB</span>
+                <span class="pill" data-symbol="PEPE">PEPE</span>
+                <span class="pill" data-symbol="BONK">BONK</span>
+                <span class="pill" data-symbol="SUI">SUI</span>
+                <span class="pill" data-symbol="LINK">LINK</span>
+            </div>
+
+            <!-- Ticker Card (selected token) -->
+            <div class="ticker-card" id="tickerCard">
+                <div class="ticker-main">
+                    <div class="token-avatar" id="tokenAvatar">
+                        <span id="tokenAvatarLetter">-</span>
+                        <span class="avatar-icon-layer" id="tokenAvatarIconLayer">
+                            <img id="tokenAvatarIcon" src="" alt="">
+                        </span>
+                    </div>
+                    <div class="ticker-info">
+                        <div class="ticker-name-row">
+                            <span class="token-name" id="selectedTokenName">-</span>
+                            <span class="token-symbol" id="selectedTokenSymbol"></span>
+                        </div>
+                        <div class="ticker-price-row">
+                            <span class="ticker-price" id="tickerPrice">$-</span>
+                            <span class="change-pill" id="changePill">-</span>
+                        </div>
+                        <div class="sparkline-wrap" id="sparklineWrap">
+                            <svg id="sparklineSvg" viewBox="0 0 300 60" preserveAspectRatio="none"></svg>
+                            <span class="sparkline-label">1 Days</span>
+                        </div>
+                    </div>
+                    <button class="fav-star" id="favStarBtn" title="Simpan ke favorit">☆</button>
+                    <button class="fav-star" id="alertBtn" title="Atur alert harga">🔔</button>
+                    <button class="change-btn" id="changeTokenBtn">Change</button>
+                </div>
+
+                <div class="alert-panel" id="alertPanel" style="display:none;">
+                    <div class="alert-row">
+                        <input type="number" id="alertPriceInput" placeholder="Target price (USDT)" step="any">
+                        <button class="alert-set-btn" id="alertSetBtn">Activate</button>
+                    </div>
+                    <div class="alert-active" id="alertActive" style="display:none;">
+                        <span id="alertActiveText"></span>
+                        <button class="alert-cancel-btn" id="alertCancelBtn">✕</button>
+                    </div>
+                </div>
+
+                <div class="ticker-stats">
+                    <div class="stat">
+                        <span class="stat-label">1D High</span>
+                        <span class="stat-value" id="statHigh">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">1D Low</span>
+                        <span class="stat-value" id="statLow">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">1D Volume</span>
+                        <span class="stat-value" id="statVolume">-</span>
+                    </div>
+                </div>
+
+                <div class="range-bar-wrap">
+                    <div class="range-bar-track">
+                        <div class="range-bar-marker" id="rangeBarMarker" style="left: 50%;"></div>
+                    </div>
+                    <div class="range-bar-labels">
+                        <span id="rangeLowLabel">-</span>
+                        <span id="rangeHighLabel">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Amount -->
+            <div class="amount-input">
+                <div class="amount-label-row">
+                    <label for="amountInput" id="amountLabel">Token Count</label>
+                    <button class="swap-mode-btn" id="swapModeBtn" title="Balik arah konversi">⇅ <span id="swapModeText">USDT → Token</span></button>
+                </div>
+                <input type="number" id="amountInput" placeholder="Masukkan jumlah token..." value="1" min="0" step="any">
+                <div class="quick-amounts">
+                    <button data-amount="0.1">0.1</button>
+                    <button data-amount="0.5">0.5</button>
+                    <button data-amount="1">1</button>
+                    <button data-amount="5">5</button>
+                    <button data-amount="10">10</button>
+                    <button data-amount="100">100</button>
+                    <button data-amount="1000">1,000</button>
+                </div>
+            </div>
+
+            <button class="convert-btn" id="convertBtn" disabled>Convert Now</button>
+
+            <div id="errorMessage" class="error"></div>
+
+            <!-- Results -->
+            <div class="results">
+                <div class="result-card">
+                    <button class="copy-btn" data-copy-target="usdtResult" title="Salin">⧉</button>
+                    <div class="label" id="resultLabel1">USDT (USD)</div>
+                    <div class="value usdt" id="usdtResult">-</div>
+                    <div class="rate-info" id="usdtRate">1 token = - USDT</div>
+                </div>
+                <div class="result-card">
+                    <button class="copy-btn" data-copy-target="idrResult" title="Salin">⧉</button>
+                    <div class="label" id="resultLabel2">IDR (Rupiah)</div>
+                    <div class="value idr" id="idrResult">-</div>
+                    <div class="rate-info" id="idrRate">1 token = - IDR</div>
+                    <div class="rate-note" id="idrRateNote">Loading live rates from Indodax...</div>
+                </div>
+                <div class="result-card wide">
+                    <button class="copy-btn" data-copy-target="eurResult" title="Salin">⧉</button>
+                    <div class="label">EUR (Live from Binance)</div>
+                    <div class="value eur" id="eurResult">-</div>
+                    <div class="rate-info" id="eurRate">1 EUR = - USDT</div>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading">
+                <span class="spinner">⟳</span> Retrieve the list of tokens from Binance...
+            </div>
+
+            <div class="info-bar">
+                <span class="last-update" id="lastUpdate">
+                    <span class="status-dot loading"></span>
+                    Connecting to Binance...
+                </span>
+                <span class="token-count" id="tokenCount">Loading...</span>
+            </div>
+
+            <div class="api-status" id="apiStatus">
+                <span class="api-item"><span class="dot yellow" id="apiDot"></span> <span id="apiLabel">Connecting to Binance</span></span>
+                <span class="api-item"><span class="dot yellow" id="idrDot"></span> <span id="idrLabel">IDR exchange rate: loading...</span></span>
+                <span class="api-item"><span class="dot green"></span> Auto-refresh 12s</span>
+                <button class="refresh-btn" id="refreshBtn">Refresh Prices</button>
+                <div class="share-menu-wrap">
+                    <button class="refresh-btn" id="shareBtn">Bagikan ▾</button>
+                    <div class="share-menu" id="shareMenu">
+                        <button class="share-menu-item" id="shareWhatsapp" type="button"><span class="sm-icon">🟢</span> WhatsApp</button>
+                        <button class="share-menu-item" id="shareTelegram" type="button"><span class="sm-icon">✈️</span> Telegram</button>
+                        <button class="share-menu-item" id="shareTwitter" type="button"><span class="sm-icon">✕</span> X</button>
+                        <button class="share-menu-item" id="shareFacebook" type="button"><span class="sm-icon">📘</span> Facebook</button>
+                        <div class="share-menu-divider" id="shareNativeDivider" style="display:none;"></div>
+                        <button class="share-menu-item" id="shareNative" type="button" style="display:none;"><span class="sm-icon">⋯</span> Lainnya...</button>
+                        <div class="share-menu-divider"></div>
+                        <button class="share-menu-item" id="shareCopyLink" type="button"><span class="sm-icon">⧉</span> Salin Link</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversion history -->
+            <div class="history-section">
+                <div class="history-header">
+                    <span>Conversion History</span>
+                    <button class="history-clear" id="historyClearBtn">Delete</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">No conversion history yet.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        // CONFIG
+        // ================================================================
+        // Endpoint sendiri (serverless function di /api/ticker.js), bukan
+        // fetch langsung ke api.binance.com dari browser — jadi tidak kena
+        // CORS / ERR_CONNECTION_RESET. Binance-nya di-fetch di server Vercel.
+        // Endpoint ini sekarang memakai /ticker/24hr (bukan /ticker/price)
+        // supaya dapat data % perubahan, tertinggi/terendah, dan volume 24 jam.
+        const TICKER_ENDPOINT = '/api/ticker';
+        const QUOTE_ASSET = 'USDT';
+        const LEVERAGED_PATTERN = /(UP|DOWN|BULL|BEAR)USDT$/; // exclude leveraged tokens
+        const REFRESH_MS = 12000;
+
+        // Kurs USDT/IDR LIVE, lewat /api/idr (proxy server-side ke Indodax —
+        // bursa lokal yang punya pair USDT/IDR spot langsung; Binance tidak
+        // punya pair ini sama sekali). Sebelumnya pakai angka manual hardcoded,
+        // sekarang di-refresh berkala. usdtIdrRate tetap dipakai sebagai nilai
+        // aktif untuk konversi (live kalau berhasil dimuat, cadangan kalau API
+        // Indodax gagal/timeout).
+        const IDR_ENDPOINT = '/api/idr';
+        const IDR_REFRESH_MS = 30000; // kurs forex bergerak jauh lebih lambat dari harga crypto
+        let usdtIdrRate = 17727; // nilai cadangan sebelum live rate pertama berhasil dimuat
+        let idrRateLive = false;
+
+        // Friendly names for well-known symbols. Anything not listed here
+        // just displays its Binance symbol as the name.
+        const NAME_MAP = {
+            BTC: 'Bitcoin', ETH: 'Ethereum', BNB: 'BNB', XRP: 'XRP', SOL: 'Solana',
+            ADA: 'Cardano', DOGE: 'Dogecoin', DOT: 'Polkadot', LINK: 'Chainlink',
+            AVAX: 'Avalanche', SHIB: 'Shiba Inu', MATIC: 'Polygon', LTC: 'Litecoin',
+            UNI: 'Uniswap', ATOM: 'Cosmos', NEAR: 'NEAR Protocol', FTM: 'Fantom',
+            ALGO: 'Algorand', VET: 'VeChain', ICP: 'Internet Computer', FIL: 'Filecoin',
+            APT: 'Aptos', ARB: 'Arbitrum', OP: 'Optimism', INJ: 'Injective', SUI: 'Sui',
+            STX: 'Stacks', MKR: 'Maker', RUNE: 'THORChain', AAVE: 'Aave', GRT: 'The Graph',
+            FLOKI: 'FLOKI', PEPE: 'Pepe', BONK: 'Bonk', WIF: 'dogwifhat', JUP: 'Jupiter',
+            PYTH: 'Pyth Network', TIA: 'Celestia', SEI: 'Sei', GALA: 'Gala',
+            SAND: 'The Sandbox', MANA: 'Decentraland', AXS: 'Axie Infinity',
+            RNDR: 'Render', EOS: 'EOS', XLM: 'Stellar', HBAR: 'Hedera', QNT: 'Quant',
+            CRV: 'Curve DAO', '1INCH': '1inch', CAKE: 'PancakeSwap', KAVA: 'Kava',
+            CHZ: 'Chiliz', ZIL: 'Zilliqa', BAT: 'Basic Attention', ZEC: 'Zcash',
+            XMR: 'Monero', DASH: 'Dash', NEO: 'Neo', ONT: 'Ontology', IOTA: 'IOTA',
+            WAVES: 'Waves', KSM: 'Kusama', ZRX: '0x', UMA: 'UMA', SUSHI: 'SushiSwap',
+            YFI: 'Yearn Finance', SNX: 'Synthetix', COMP: 'Compound', LDO: 'Lido DAO',
+            FXS: 'Frax Share', ANKR: 'Ankr', DYDX: 'dYdX', ENS: 'Ethereum Name Service',
+            EGLD: 'MultiversX', NEXO: 'Nexo', PAXG: 'PAX Gold', HNT: 'Helium',
+            THETA: 'Theta Network', QTUM: 'Qtum', OMG: 'OMG Network', SKL: 'SKALE',
+            OCEAN: 'Ocean Protocol', FET: 'Fetch.ai', STORJ: 'Storj', NKN: 'NKN',
+            CFX: 'Conflux', MINA: 'Mina Protocol', ROSE: 'Oasis Network',
+            GLMR: 'Moonbeam', MOVR: 'Moonriver', ASTR: 'Astar', KLAY: 'Klaytn',
+            FLOW: 'Flow', WAXP: 'WAX', TRX: 'TRON', TON: 'Toncoin', WLD: 'Worldcoin',
+            ORDI: 'ORDI', TAO: 'Bittensor', NOT: 'Notcoin', ENA: 'Ethena',
+        };
+
+        // ================================================================
+        // STATE
+        // ================================================================
+        let allTokens = [];
+        let filteredTokens = [];
+        let selectedToken = null;
+        let previousPrices = {};
+        let reverseMode = false; // false: token->fiat, true: USDT->token
+        let lastConversion = null;
+
+        let favorites = [];
+        try { favorites = JSON.parse(localStorage.getItem('cc_favorites') || '[]'); } catch (e) { favorites = []; }
+
+        let convHistory = [];
+        try { convHistory = JSON.parse(localStorage.getItem('cc_history') || '[]'); } catch (e) { convHistory = []; }
+
+        let eurUsdtRate = null;    // live EURUSDT price (1 EUR = X USDT), from Binance pair
+        let priceAlert = null;     // { symbol, target, direction: 'above'|'below' }
+        let pendingUrlToken = null; // symbol requested via ?token= share link
+
+        // ================================================================
+        // DOM ELEMENTS
+        // ================================================================
+        const searchInput = document.getElementById('searchInput');
+        const tokenList = document.getElementById('tokenList');
+        const tokenAvatar = document.getElementById('tokenAvatar');
+        const tokenAvatarLetter = document.getElementById('tokenAvatarLetter');
+        const tokenAvatarIconLayer = document.getElementById('tokenAvatarIconLayer');
+        const tokenAvatarIcon = document.getElementById('tokenAvatarIcon');
+        const selectedTokenName = document.getElementById('selectedTokenName');
+        const selectedTokenSymbol = document.getElementById('selectedTokenSymbol');
+        const changeTokenBtn = document.getElementById('changeTokenBtn');
+        const favStarBtn = document.getElementById('favStarBtn');
+        const favoritePills = document.getElementById('favoritePills');
+        const tickerPrice = document.getElementById('tickerPrice');
+        const changePill = document.getElementById('changePill');
+        const statHigh = document.getElementById('statHigh');
+        const statLow = document.getElementById('statLow');
+        const statVolume = document.getElementById('statVolume');
+        const rangeBarMarker = document.getElementById('rangeBarMarker');
+        const rangeLowLabel = document.getElementById('rangeLowLabel');
+        const rangeHighLabel = document.getElementById('rangeHighLabel');
+        const amountLabel = document.getElementById('amountLabel');
+        const swapModeBtn = document.getElementById('swapModeBtn');
+        const swapModeText = document.getElementById('swapModeText');
+        const amountInput = document.getElementById('amountInput');
+        const convertBtn = document.getElementById('convertBtn');
+        const resultLabel1 = document.getElementById('resultLabel1');
+        const resultLabel2 = document.getElementById('resultLabel2');
+        const usdtResult = document.getElementById('usdtResult');
+        const idrResult = document.getElementById('idrResult');
+        const usdtRate = document.getElementById('usdtRate');
+        const idrRate = document.getElementById('idrRate');
+        const idrRateNote = document.getElementById('idrRateNote');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const errorMessage = document.getElementById('errorMessage');
+        const lastUpdate = document.getElementById('lastUpdate');
+        const tokenCount = document.getElementById('tokenCount');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const apiDot = document.getElementById('apiDot');
+        const apiLabel = document.getElementById('apiLabel');
+        const idrDot = document.getElementById('idrDot');
+        const idrLabel = document.getElementById('idrLabel');
+        const glStrip = document.getElementById('glStrip');
+        const glTrack = document.getElementById('glTrack');
+        const historyList = document.getElementById('historyList');
+        const historyClearBtn = document.getElementById('historyClearBtn');
+        const sparklineWrap = document.getElementById('sparklineWrap');
+        const sparklineSvg = document.getElementById('sparklineSvg');
+        const alertBtn = document.getElementById('alertBtn');
+        const alertPanel = document.getElementById('alertPanel');
+        const alertPriceInput = document.getElementById('alertPriceInput');
+        const alertSetBtn = document.getElementById('alertSetBtn');
+        const alertActive = document.getElementById('alertActive');
+        const alertActiveText = document.getElementById('alertActiveText');
+        const alertCancelBtn = document.getElementById('alertCancelBtn');
+        const eurResult = document.getElementById('eurResult');
+        const eurRate = document.getElementById('eurRate');
+        const shareBtn = document.getElementById('shareBtn');
+        const shareMenu = document.getElementById('shareMenu');
+        const shareNativeBtn = document.getElementById('shareNative');
+        const shareNativeDivider = document.getElementById('shareNativeDivider');
+        const shareWhatsappBtn = document.getElementById('shareWhatsapp');
+        const shareTelegramBtn = document.getElementById('shareTelegram');
+        const shareTwitterBtn = document.getElementById('shareTwitter');
+        const shareFacebookBtn = document.getElementById('shareFacebook');
+        const shareCopyLinkBtn = document.getElementById('shareCopyLink');
+
+        // ================================================================
+        // FETCH (lewat /api/ticker sendiri, bukan langsung ke Binance)
+        // ================================================================
+        async function fetchBinanceTokens() {
+            const res = await fetch(TICKER_ENDPOINT);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+
+            const tokens = data
+                .filter(t => t.symbol.endsWith(QUOTE_ASSET) && !LEVERAGED_PATTERN.test(t.symbol))
+                .map(t => {
+                    const base = t.symbol.slice(0, -QUOTE_ASSET.length);
+                    return {
+                        symbol: base,
+                        name: NAME_MAP[base] || base,
+                        price: parseFloat(t.lastPrice),
+                        changePercent: parseFloat(t.priceChangePercent),
+                        high: parseFloat(t.highPrice),
+                        low: parseFloat(t.lowPrice),
+                        quoteVolume: parseFloat(t.quoteVolume)
+                    };
+                })
+                .filter(isValidToken);
+
+            tokens.sort((a, b) => a.symbol.localeCompare(b.symbol));
+            return tokens;
+        }
+
+        function isValidToken(t) {
+            return t.symbol.length > 0 && !isNaN(t.price) && t.price > 0;
+        }
+
+        // ================================================================
+        // CONNECTION STATE UI
+        // ================================================================
+        function setConnecting() {
+            apiDot.className = 'dot yellow';
+            apiLabel.textContent = 'Connecting to Binance';
+            lastUpdate.innerHTML = `<span class="status-dot loading"></span> Connecting to Binance...`;
+        }
+
+        function setConnected() {
+            apiDot.className = 'dot green';
+            apiLabel.textContent = 'Binance API';
+            lastUpdate.innerHTML = `<span class="status-dot online"></span> Refresh ${new Date().toLocaleTimeString('id-ID')}`;
+            errorMessage.classList.remove('show');
+        }
+
+        function setDisconnected(err) {
+            apiDot.className = 'dot red';
+            apiLabel.textContent = 'Binance API offline';
+            lastUpdate.innerHTML = `<span class="status-dot offline"></span> Failed Connection`;
+            showError('Failed to retrieve data from Binance. Check your connection and click Refresh. (' + (err && err.message ? err.message : 'network error') + ')');
+        }
+
+        // ================================================================
+        // KURS USDT/IDR LIVE (lewat /api/idr sendiri -> proxy server-side ke
+        // Indodax, exchange lokal yang punya pair USDT/IDR spot langsung).
+        // Kalau fetch gagal, usdtIdrRate TIDAK direset — tetap memakai nilai
+        // live terakhir yang berhasil (atau nilai cadangan kalau belum
+        // pernah berhasil sama sekali), supaya konversi tetap bisa jalan.
+        // ================================================================
+        async function loadIdrRate() {
+            try {
+                const res = await fetch(IDR_ENDPOINT);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const rate = parseFloat(data.rate);
+                if (isNaN(rate) || rate <= 0) throw new Error('invalid rate');
+
+                usdtIdrRate = rate;
+                idrRateLive = true;
+                setIdrConnected();
+            } catch (err) {
+                idrRateLive = false;
+                setIdrDisconnected();
+            }
+            convert(); // refresh nilai IDR yang sedang ditampilkan dengan kurs terbaru
+        }
+
+        function setIdrConnected() {
+            idrDot.className = 'dot green';
+            idrLabel.textContent = 'IDR exchange rate: Live (Indodax)';
+            if (idrRateNote) idrRateNote.textContent = `1 USDT = ${formatCurrency(usdtIdrRate, 'IDR')} · live from Indodax`;
+        }
+
+        function setIdrDisconnected() {
+            idrDot.className = 'dot red';
+            idrLabel.textContent = 'IDR exchange rate: failed; using reserves.';
+            if (idrRateNote) idrRateNote.textContent = `Reserve exchange rate ≈ ${formatCurrency(usdtIdrRate, 'IDR')} (Indodax offline)`;
+        }
+
+        // ================================================================
+        // INIT TOKENS
+        // ================================================================
+        async function loadTokens() {
+            setConnecting();
+            loadingIndicator.style.display = 'block';
+            convertBtn.disabled = true;
+
+            try {
+                allTokens = await fetchBinanceTokens();
+                tokenCount.textContent = `${allTokens.length} token available`;
+                eurUsdtRate = (allTokens.find(t => t.symbol === 'EUR') || {}).price || null;
+
+                const defaultToken = (pendingUrlToken && allTokens.find(t => t.symbol === pendingUrlToken)) ||
+                    allTokens.find(t => t.symbol === 'BTC') || allTokens[0];
+                if (defaultToken) selectToken(defaultToken);
+
+                renderFavoritePills();
+                renderGainersLosers(allTokens);
+                setConnected();
+                convertBtn.disabled = false;
+            } catch (err) {
+                setDisconnected(err);
+                tokenCount.textContent = 'Failed to load token';
+            } finally {
+                loadingIndicator.style.display = 'none';
+            }
+        }
+
+        // ================================================================
+        // REFRESH (re-fetch live prices every REFRESH_MS)
+        // ================================================================
+        async function refreshPrices() {
+            try {
+                allTokens = await fetchBinanceTokens();
+                tokenCount.textContent = `${allTokens.length} token available`;
+                eurUsdtRate = (allTokens.find(t => t.symbol === 'EUR') || {}).price || null;
+
+                if (selectedToken) {
+                    const updated = allTokens.find(t => t.symbol === selectedToken.symbol);
+                    if (updated) {
+                        selectedToken = updated;
+                        renderTickerCard(updated, true);
+                        convert();
+                        checkPriceAlert(updated);
+                    }
+                }
+                renderGainersLosers(allTokens);
+                setConnected();
+            } catch (err) {
+                setDisconnected(err);
+            }
+        }
+
+        // ================================================================
+        // SEARCH TOKENS
+        // ================================================================
+        function searchTokens(query) {
+            if (!query || query.trim() === '') {
+                filteredTokens = allTokens.slice(0, 100);
+                renderTokenList(filteredTokens);
+                return;
+            }
+
+            const q = query.toLowerCase().trim();
+            filteredTokens = allTokens.filter(token => {
+                return token.symbol.toLowerCase().includes(q) ||
+                       token.name.toLowerCase().includes(q);
+            });
+
+            if (filteredTokens.length > 150) {
+                filteredTokens = filteredTokens.slice(0, 150);
+            }
+
+            renderTokenList(filteredTokens);
+        }
+
+        function renderTokenList(tokens) {
+            if (tokens.length === 0) {
+                tokenList.innerHTML = `<div class="no-results">Token not found</div>`;
+                tokenList.classList.add('show');
+                return;
+            }
+
+            let html = '';
+            const displayTokens = tokens.slice(0, 100);
+            for (const token of displayTokens) {
+                const price = token.price || 0;
+                const change = token.changePercent;
+                const changeClass = change >= 0 ? 'positive' : 'negative';
+                const favActive = isFavorite(token.symbol);
+                html += `
+                    <div class="token-item" data-symbol="${token.symbol}">
+                        <div class="token-item-left">
+                            <span class="mini-avatar" style="background:${getAvatarColor(token.symbol)}">${token.symbol.charAt(0)}<span class="avatar-icon-layer"><img src="${getIconUrl(token.symbol)}" alt="" loading="lazy" onerror="handleIconError(this, '${token.symbol}')"></span></span>
+                            <div class="token-item-text">
+                                <span class="name">${token.name}</span>
+                                <span class="symbol">${token.symbol}</span>
+                            </div>
+                        </div>
+                        <div class="token-item-right">
+                            <span class="item-price">$${formatPriceRaw(price)}</span>
+                            <span class="item-change ${changeClass}">${formatPercent(change)}</span>
+                        </div>
+                        <button class="mini-fav-star ${favActive ? 'active' : ''}" data-symbol="${token.symbol}" title="Favorit">${favActive ? '★' : '☆'}</button>
+                    </div>
+                `;
+            }
+            tokenList.innerHTML = html;
+            tokenList.classList.add('show');
+
+            document.querySelectorAll('.token-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const symbol = item.dataset.symbol;
+                    const token = allTokens.find(t => t.symbol === symbol);
+                    if (token) selectToken(token);
+                });
+            });
+
+            document.querySelectorAll('.mini-fav-star').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(btn.dataset.symbol);
+                });
+            });
+        }
+
+        // ================================================================
+        // AVATAR COLOR (deterministic per symbol, no external images)
+        // ================================================================
+        function getAvatarColor(symbol) {
+            let hash = 0;
+            for (let i = 0; i < symbol.length; i++) {
+                hash = symbol.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const hue = Math.abs(hash) % 360;
+            return `hsl(${hue}, 62%, 46%)`;
+        }
+
+        // Real coin icon (curated Binance-listed icon set). Not every token
+        // has one — the <img onerror> in the markup hides itself when a
+        // token isn't in this set, revealing the colored letter avatar.
+        const ICON_BASE = 'https://cdn.jsdelivr.net/gh/vadimmalykhin/binance-icons/crypto/';
+        function getIconUrl(symbol) {
+            return `${ICON_BASE}${symbol.toLowerCase()}.svg`;
+        }
+
+        // Second-chance icon source: broader coverage (CoinMarketCap-sourced
+        // set), used for newer/meme tokens the Binance-specific set above
+        // doesn't have yet (ARB, WIF, JUP, TON, PEPE, etc). Most symbols map
+        // 1:1 to their slug on this CDN; the few that don't are listed here.
+        const SECONDARY_ICON_BASE = 'https://raw.githubusercontent.com/ErikThiart/cryptocurrency-icons/master/128/';
+        const SLUG_OVERRIDES = {
+            ARB: 'arbitrum', STX: 'stacks', WIF: 'dogwifhat', JUP: 'jupiter',
+            ENA: 'ethena', TON: 'toncoin', WLD: 'worldcoin-org', FLOKI: 'floki-inu',
+        };
+        function getSecondaryIconUrl(symbol) {
+            const slug = SLUG_OVERRIDES[symbol.toUpperCase()] || symbol.toLowerCase();
+            return `${SECONDARY_ICON_BASE}${slug}.png`;
+        }
+
+        // Called from an icon <img>'s onerror. First failure: try the
+        // second-chance source. Second failure: give up and hide the image
+        // layer so the colored letter avatar underneath shows instead.
+        function handleIconError(imgEl, symbol) {
+            if (imgEl.dataset.fallback !== '1') {
+                imgEl.dataset.fallback = '1';
+                imgEl.src = getSecondaryIconUrl(symbol);
+            } else {
+                imgEl.parentElement.style.display = 'none';
+            }
+        }
+
+        // ================================================================
+        // FAVORITES (persisted in localStorage)
+        // ================================================================
+        function isFavorite(symbol) {
+            return favorites.includes(symbol);
+        }
+
+        function toggleFavorite(symbol) {
+            if (isFavorite(symbol)) {
+                favorites = favorites.filter(s => s !== symbol);
+            } else {
+                favorites.unshift(symbol);
+                favorites = favorites.slice(0, 20);
+            }
+            localStorage.setItem('cc_favorites', JSON.stringify(favorites));
+            renderFavoritePills();
+            if (selectedToken && selectedToken.symbol === symbol) updateFavStarUI();
+            if (tokenList.classList.contains('show')) searchTokens(searchInput.value);
+        }
+
+        function updateFavStarUI() {
+            if (!selectedToken) return;
+            const active = isFavorite(selectedToken.symbol);
+            favStarBtn.textContent = active ? '★' : '☆';
+            favStarBtn.classList.toggle('active', active);
+        }
+
+        function renderFavoritePills() {
+            if (favorites.length === 0) {
+                favoritePills.style.display = 'none';
+                favoritePills.innerHTML = '';
+                return;
+            }
+            favoritePills.innerHTML = favorites.map(sym => `<span class="pill" data-symbol="${sym}">★ ${sym}</span>`).join('');
+            favoritePills.style.display = 'flex';
+            favoritePills.querySelectorAll('.pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const symbol = pill.dataset.symbol;
+                    const token = allTokens.find(t => t.symbol === symbol);
+                    if (token) selectToken(token);
+                });
+            });
+        }
+
+        // ================================================================
+        // GAINERS / LOSERS STRIP
+        // ================================================================
+        function renderGainersLosers(tokens) {
+            if (!tokens || tokens.length === 0) {
+                glStrip.style.display = 'none';
+                return;
+            }
+            const valid = tokens.filter(t => !isNaN(t.changePercent));
+            const sorted = valid.slice().sort((a, b) => b.changePercent - a.changePercent);
+            const gainers = sorted.slice(0, 5);
+            const losers = sorted.slice(-5).reverse();
+
+            function itemHtml(t) {
+                const cls = t.changePercent >= 0 ? 'up' : 'down';
+                return `<span class="gl-item ${cls}" data-symbol="${t.symbol}"><span class="gl-sym">${t.symbol}</span><span class="gl-chg">${formatPercent(t.changePercent)}</span></span>`;
+            }
+
+            const html = `<span class="gl-tag gainers">🔥 GAINERS</span>` + gainers.map(itemHtml).join('') +
+                         `<span class="gl-tag losers">❄️ LOSERS</span>` + losers.map(itemHtml).join('');
+
+            // Duplicated once so the marquee (translateX -50%) loops seamlessly
+            glTrack.innerHTML = html + html;
+            glStrip.style.display = 'block';
+
+            glTrack.querySelectorAll('.gl-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const token = allTokens.find(t => t.symbol === el.dataset.symbol);
+                    if (token) selectToken(token);
+                });
+            });
+        }
+
+        // ================================================================
+        // SPARKLINE (24h trend, via Binance klines through /api/klines)
+        // ================================================================
+        async function loadSparkline(symbol) {
+            sparklineWrap.style.display = 'none';
+            try {
+                const res = await fetch(`/api/klines?symbol=${symbol}USDT`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const raw = await res.json();
+                const closes = raw.map(k => parseFloat(k[4])).filter(v => !isNaN(v));
+                if (closes.length < 2) return;
+                renderSparkline(closes);
+            } catch (err) {
+                // Sparkline is a nice-to-have; fail silently if /api/klines
+                // isn't deployed yet or the pair has no USDT klines.
+            }
+        }
+
+        function renderSparkline(closes) {
+            const w = 300, h = 60, pad = 4;
+            const min = Math.min(...closes), max = Math.max(...closes);
+            const range = (max - min) || 1;
+            const stepX = (w - pad * 2) / (closes.length - 1);
+
+            const linePoints = closes.map((v, i) => {
+                const x = pad + i * stepX;
+                const y = pad + (1 - (v - min) / range) * (h - pad * 2);
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(' ');
+
+            const isUp = closes[closes.length - 1] >= closes[0];
+            const color = isUp ? 'var(--bn-green)' : 'var(--bn-red)';
+            const fill = isUp ? 'rgba(14,203,129,0.12)' : 'rgba(246,70,93,0.12)';
+            const areaPoints = `${pad},${h - pad} ${linePoints} ${w - pad},${h - pad}`;
+
+            sparklineSvg.innerHTML = `
+                <polyline points="${areaPoints}" fill="${fill}" stroke="none"></polyline>
+                <polyline points="${linePoints}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            `;
+            sparklineWrap.style.display = 'block';
+        }
+
+        // ================================================================
+        // PRICE ALERT (target price, browser notification)
+        // ================================================================
+        function updateAlertUI() {
+            if (priceAlert && selectedToken && priceAlert.symbol === selectedToken.symbol) {
+                alertActive.style.display = 'flex';
+                alertActiveText.textContent = `🔔 Alert: ${priceAlert.direction === 'above' ? '≥' : '≤'} ${formatCurrency(priceAlert.target, 'USDT')}`;
+            } else {
+                alertActive.style.display = 'none';
+            }
+        }
+
+        function checkPriceAlert(token) {
+            if (!priceAlert || priceAlert.symbol !== token.symbol) return;
+            const hit = priceAlert.direction === 'above' ? token.price >= priceAlert.target : token.price <= priceAlert.target;
+            if (!hit) return;
+
+            const msg = `${token.symbol} mencapai ${formatCurrency(token.price, 'USDT')} (target ${formatCurrency(priceAlert.target, 'USDT')})`;
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Price Alert Triggered', { body: msg });
+            } else {
+                showError('🔔 ' + msg);
+            }
+            priceAlert = null;
+            updateAlertUI();
+        }
+
+        // ================================================================
+        // SHARE LINK (encode selected token/amount/mode in the URL)
+        // ================================================================
+        function applyUrlParams() {
+            const params = new URLSearchParams(location.search);
+            const tokenSym = params.get('token');
+            const amt = params.get('amount');
+            const mode = params.get('mode');
+            if (mode === 'reverse') reverseMode = true;
+            if (amt && !isNaN(parseFloat(amt))) amountInput.value = amt;
+            return tokenSym ? tokenSym.toUpperCase() : null;
+        }
+
+        // ================================================================
+        // SELECT TOKEN
+        // ================================================================
+        function selectToken(token) {
+            selectedToken = token;
+            searchInput.value = `${token.symbol}`;
+            tokenList.classList.remove('show');
+            alertPanel.style.display = 'none';
+            renderTickerCard(token, false);
+            convert();
+            loadSparkline(token.symbol);
+        }
+
+        // ================================================================
+        // RENDER TICKER CARD (price, change %, high/low, volume, range bar)
+        // ================================================================
+        function renderTickerCard(token, animate) {
+            const prevPrice = previousPrices[token.symbol];
+
+            tokenAvatarLetter.textContent = token.symbol.charAt(0);
+            tokenAvatar.style.background = getAvatarColor(token.symbol);
+            tokenAvatarIconLayer.style.display = 'flex'; // reset in case previous token's icon failed
+            tokenAvatarIcon.dataset.fallback = '0';
+            tokenAvatarIcon.onerror = function () { handleIconError(tokenAvatarIcon, token.symbol); };
+            tokenAvatarIcon.src = getIconUrl(token.symbol);
+            selectedTokenName.textContent = token.name;
+            selectedTokenSymbol.textContent = `(${token.symbol})`;
+
+            tickerPrice.textContent = formatCurrency(token.price, 'USDT');
+
+            const isUp = token.changePercent >= 0;
+            changePill.textContent = (isUp ? '▲ ' : '▼ ') + Math.abs(token.changePercent || 0).toFixed(2) + '%';
+            changePill.className = 'change-pill ' + (isUp ? 'positive' : 'negative');
+
+            statHigh.textContent = formatCurrency(token.high, 'USDT');
+            statLow.textContent = formatCurrency(token.low, 'USDT');
+            statVolume.textContent = '$' + formatCompactNumber(token.quoteVolume);
+
+            const range = token.high - token.low;
+            const pct = range > 0 ? ((token.price - token.low) / range) * 100 : 50;
+            const clampedPct = Math.max(2, Math.min(98, pct));
+            rangeBarMarker.style.left = clampedPct + '%';
+            rangeLowLabel.textContent = formatCurrency(token.low, 'USDT');
+            rangeHighLabel.textContent = formatCurrency(token.high, 'USDT');
+
+            if (animate && prevPrice !== undefined && prevPrice !== token.price) {
+                tickerPrice.classList.remove('flash-up', 'flash-down');
+                void tickerPrice.offsetWidth; // restart animation
+                tickerPrice.classList.add(token.price > prevPrice ? 'flash-up' : 'flash-down');
+            }
+            previousPrices[token.symbol] = token.price;
+
+            updateFavStarUI();
+            updateAmountModeUI();
+            updateAlertUI();
+        }
+
+        // ================================================================
+        // SWAP CONVERSION DIRECTION (Token -> Fiat  atau  USDT -> Token)
+        // ================================================================
+        function toggleSwapMode() {
+            reverseMode = !reverseMode;
+            updateAmountModeUI();
+            convert();
+        }
+
+        function updateAmountModeUI() {
+            const sym = selectedToken ? selectedToken.symbol : 'Token';
+            if (!reverseMode) {
+                amountLabel.textContent = 'Token Count';
+                amountInput.placeholder = 'Enter the number of tokens...';
+                swapModeText.textContent = 'USDT → Token';
+                resultLabel1.textContent = 'USDT (USD)';
+                resultLabel2.textContent = 'IDR (Rupiah)';
+            } else {
+                amountLabel.textContent = 'USDT Amount';
+                amountInput.placeholder = 'Enter the USDT amount...';
+                swapModeText.textContent = 'Token → USDT';
+                resultLabel1.textContent = sym;
+                resultLabel2.textContent = 'IDR (Rupiah)';
+            }
+        }
+
+        // ================================================================
+        // CONVERT
+        // ================================================================
+        function convert() {
+            if (!selectedToken) {
+                showError('Please select a token first.');
+                return;
+            }
+
+            const amount = parseFloat(amountInput.value);
+            if (isNaN(amount) || amount <= 0) {
+                showError(reverseMode ? 'Enter a valid USDT amount.' : 'Enter a valid number of tokens.');
+                usdtResult.textContent = '-';
+                idrResult.textContent = '-';
+                eurResult.textContent = '-';
+                usdtRate.textContent = reverseMode ? '1 USDT = -' : '1 token = - USDT';
+                idrRate.textContent = '1 token = - IDR';
+                lastConversion = null;
+                return;
+            }
+
+            const price = selectedToken.price || 0;
+            let primaryValue, idrValue, usdtEquivalent;
+
+            if (!reverseMode) {
+                primaryValue = amount * price; // USDT
+                usdtEquivalent = primaryValue;
+                idrValue = primaryValue * usdtIdrRate;
+                usdtResult.textContent = formatCurrency(primaryValue, 'USDT');
+                usdtRate.textContent = `1 ${selectedToken.symbol} = ${formatCurrency(price, 'USDT')}`;
+                idrRate.textContent = `1 ${selectedToken.symbol} = ${formatCurrency(price * usdtIdrRate, 'IDR')}`;
+            } else {
+                primaryValue = price > 0 ? amount / price : 0; // token qty
+                usdtEquivalent = amount;
+                idrValue = amount * usdtIdrRate;
+                usdtResult.textContent = formatTokenQty(primaryValue);
+                usdtRate.textContent = `1 USDT = ${formatTokenQty(price > 0 ? 1 / price : 0)} ${selectedToken.symbol}`;
+                idrRate.textContent = `1 USDT = ${formatCurrency(usdtIdrRate, 'IDR')}`;
+            }
+
+            idrResult.textContent = formatCurrency(idrValue, 'IDR');
+
+            if (eurUsdtRate) {
+                eurResult.textContent = formatCurrency(usdtEquivalent / eurUsdtRate, 'USDT').replace('$', '€');
+                eurRate.textContent = `1 EUR = ${formatCurrency(eurUsdtRate, 'USDT')}`;
+            } else {
+                eurResult.textContent = '-';
+                eurRate.textContent = 'EUR is not available.';
+            }
+
+            errorMessage.classList.remove('show');
+
+            lastConversion = {
+                symbol: selectedToken.symbol,
+                reverseMode: reverseMode,
+                amount: amount,
+                primaryValue: primaryValue,
+                idrValue: idrValue,
+                time: Date.now()
+            };
+        }
+
+        // ================================================================
+        // CONVERSION HISTORY (persisted in localStorage)
+        // ================================================================
+        function saveConvHistory(entry) {
+            convHistory.unshift(entry);
+            convHistory = convHistory.slice(0, 5);
+            localStorage.setItem('cc_history', JSON.stringify(convHistory));
+            renderConvHistory();
+        }
+
+        function renderConvHistory() {
+            if (convHistory.length === 0) {
+                historyList.innerHTML = '<div class="history-empty">No conversion history yet.</div>';
+                return;
+            }
+            historyList.innerHTML = convHistory.map((h, i) => {
+                const timeStr = new Date(h.time).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const mainText = h.reverseMode
+                    ? `${formatCurrency(h.amount, 'USDT')} → ${formatTokenQty(h.primaryValue)} ${h.symbol}`
+                    : `${h.amount} ${h.symbol} → ${formatCurrency(h.primaryValue, 'USDT')}`;
+                return `
+                    <div class="history-item" data-index="${i}">
+                        <div class="hi-left">
+                            <span class="hi-main">${mainText}</span>
+                            <span class="hi-sub">≈ ${formatCurrency(h.idrValue, 'IDR')}</span>
+                        </div>
+                        <span class="hi-time">${timeStr}</span>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.history-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const h = convHistory[parseInt(el.dataset.index, 10)];
+                    if (!h) return;
+                    const token = allTokens.find(t => t.symbol === h.symbol);
+                    if (!token) return;
+                    reverseMode = h.reverseMode;
+                    selectedToken = token;
+                    searchInput.value = token.symbol;
+                    renderTickerCard(token, false);
+                    amountInput.value = h.amount;
+                    convert();
+                });
+            });
+        }
+
+        // ================================================================
+        // HELPERS
+        // ================================================================
+        function formatCurrency(value, currency) {
+            if (value === undefined || value === null || isNaN(value)) return '-';
+
+            if (currency === 'USDT') {
+                if (value >= 1000) return '$' + value.toFixed(2);
+                if (value >= 1) return '$' + value.toFixed(4);
+                if (value >= 0.01) return '$' + value.toFixed(6);
+                if (value >= 0.0001) return '$' + value.toFixed(8);
+                return '$' + value.toFixed(10);
+            } else if (currency === 'IDR') {
+                if (value >= 1000) return 'Rp ' + Math.round(value).toLocaleString('id-ID');
+                return 'Rp ' + value.toFixed(2);
+            }
+            return value.toString();
+        }
+
+        function formatTokenQty(value) {
+            if (value === undefined || value === null || isNaN(value)) return '-';
+            if (value === 0) return '0';
+            if (value >= 1000) return value.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+            if (value >= 1) return value.toFixed(4);
+            if (value >= 0.0001) return value.toFixed(6);
+            return value.toFixed(10);
+        }
+
+        function formatPriceRaw(price) {
+            if (price === undefined || price === null || isNaN(price)) return '-';
+            return price < 0.0001 ? price.toFixed(8) : price.toFixed(4);
+        }
+
+        function formatPercent(value) {
+            if (value === undefined || value === null || isNaN(value)) return '-';
+            const sign = value > 0 ? '+' : '';
+            return sign + value.toFixed(2) + '%';
+        }
+
+        function formatCompactNumber(value) {
+            if (value === undefined || value === null || isNaN(value)) return '-';
+            const abs = Math.abs(value);
+            if (abs >= 1e9) return (value / 1e9).toFixed(2) + 'B';
+            if (abs >= 1e6) return (value / 1e6).toFixed(2) + 'M';
+            if (abs >= 1e3) return (value / 1e3).toFixed(2) + 'K';
+            return value.toFixed(2);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+        }
+
+        // ================================================================
+        // EVENT LISTENERS
+        // ================================================================
+        searchInput.addEventListener('input', (e) => {
+            searchTokens(e.target.value);
+        });
+
+        searchInput.addEventListener('focus', () => {
+            searchTokens(searchInput.value);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-container') && !e.target.closest('.token-list-container')) {
+                tokenList.classList.remove('show');
+            }
+        });
+
+        changeTokenBtn.addEventListener('click', () => {
+            searchInput.focus();
+            searchInput.select();
+            searchTokens(searchInput.value);
+        });
+
+        favStarBtn.addEventListener('click', () => {
+            if (selectedToken) toggleFavorite(selectedToken.symbol);
+        });
+
+        swapModeBtn.addEventListener('click', toggleSwapMode);
+
+        alertBtn.addEventListener('click', () => {
+            alertPanel.style.display = alertPanel.style.display === 'none' ? 'block' : 'none';
+        });
+
+        alertSetBtn.addEventListener('click', () => {
+            if (!selectedToken) return;
+            const target = parseFloat(alertPriceInput.value);
+            if (isNaN(target) || target <= 0) {
+                showError('Enter a valid target price.');
+                return;
+            }
+            priceAlert = {
+                symbol: selectedToken.symbol,
+                target: target,
+                direction: target >= selectedToken.price ? 'above' : 'below'
+            };
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+            alertPriceInput.value = '';
+            updateAlertUI();
+        });
+
+        alertCancelBtn.addEventListener('click', () => {
+            priceAlert = null;
+            updateAlertUI();
+        });
+
+        // ---- Share menu (WhatsApp / Telegram / X / Facebook / native / copy) ----
+        function buildShareUrl() {
+            if (!selectedToken) return `${location.origin}${location.pathname}`;
+            const params = new URLSearchParams({
+                token: selectedToken.symbol,
+                amount: amountInput.value,
+                mode: reverseMode ? 'reverse' : 'normal'
+            });
+            return `${location.origin}${location.pathname}?${params.toString()}`;
+        }
+
+        function buildShareText() {
+            if (!selectedToken) return 'Cek kurs crypto real-time di R Convert Official';
+            const priceStr = formatCurrency(selectedToken.price, 'USDT');
+            return `${selectedToken.symbol} sekarang ${priceStr} — cek & konversi live di R Convert Official`;
+        }
+
+        function closeShareMenuOnClickOutside(e) {
+            if (!e.target.closest('.share-menu-wrap')) closeShareMenu();
+        }
+
+        function openShareMenu() {
+            shareMenu.classList.add('show');
+            document.addEventListener('click', closeShareMenuOnClickOutside);
+        }
+
+        function closeShareMenu() {
+            shareMenu.classList.remove('show');
+            document.removeEventListener('click', closeShareMenuOnClickOutside);
+        }
+
+        function toggleShareMenu() {
+            if (shareMenu.classList.contains('show')) closeShareMenu();
+            else openShareMenu();
+        }
+
+        // Native share sheet (covers WhatsApp/Telegram/Line/etc automatically
+        // on mobile) is offered as an extra option when the browser supports
+        // it — the explicit buttons above always work regardless of support.
+        if (navigator.share) {
+            shareNativeBtn.style.display = 'flex';
+            shareNativeDivider.style.display = 'block';
+        }
+
+        shareBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleShareMenu();
+        });
+
+        shareWhatsappBtn.addEventListener('click', () => {
+            const url = `https://wa.me/?text=${encodeURIComponent(buildShareText() + ' ' + buildShareUrl())}`;
+            window.open(url, '_blank', 'noopener');
+            closeShareMenu();
+        });
+
+        shareTelegramBtn.addEventListener('click', () => {
+            const url = `https://t.me/share/url?url=${encodeURIComponent(buildShareUrl())}&text=${encodeURIComponent(buildShareText())}`;
+            window.open(url, '_blank', 'noopener');
+            closeShareMenu();
+        });
+
+        shareTwitterBtn.addEventListener('click', () => {
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(buildShareText())}&url=${encodeURIComponent(buildShareUrl())}`;
+            window.open(url, '_blank', 'noopener');
+            closeShareMenu();
+        });
+
+        shareFacebookBtn.addEventListener('click', () => {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(buildShareUrl())}`;
+            window.open(url, '_blank', 'noopener');
+            closeShareMenu();
+        });
+
+        shareNativeBtn.addEventListener('click', async () => {
+            closeShareMenu();
+            try {
+                await navigator.share({ title: 'R Convert Official', text: buildShareText(), url: buildShareUrl() });
+            } catch (err) {
+                // AbortError = user cancelled the native sheet; nothing to do.
+            }
+        });
+
+        shareCopyLinkBtn.addEventListener('click', () => {
+            const url = buildShareUrl();
+            navigator.clipboard.writeText(url).then(() => {
+                const original = shareCopyLinkBtn.innerHTML;
+                shareCopyLinkBtn.innerHTML = '<span class="sm-icon">✓</span> Link disalin!';
+                setTimeout(() => {
+                    shareCopyLinkBtn.innerHTML = original;
+                    closeShareMenu();
+                }, 1000);
+            }).catch(() => {
+                closeShareMenu();
+            });
+        });
+
+        convertBtn.addEventListener('click', () => {
+            convert();
+            if (lastConversion && !errorMessage.classList.contains('show')) {
+                saveConvHistory(lastConversion);
+            }
+        });
+
+        historyClearBtn.addEventListener('click', () => {
+            convHistory = [];
+            localStorage.removeItem('cc_history');
+            renderConvHistory();
+        });
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetEl = document.getElementById(btn.dataset.copyTarget);
+                if (!targetEl || targetEl.textContent === '-') return;
+                navigator.clipboard.writeText(targetEl.textContent).then(() => {
+                    const original = btn.textContent;
+                    btn.textContent = '✓';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = original;
+                        btn.classList.remove('copied');
+                    }, 1200);
+                }).catch(() => {});
+            });
+        });
+
+        refreshBtn.addEventListener('click', () => {
+            if (allTokens.length === 0) loadTokens();
+            else refreshPrices();
+            loadIdrRate();
+        });
+
+        let debounceTimer;
+        amountInput.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(convert, 300);
+        });
+
+        amountInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                convert();
+            }
+        });
+
+        document.querySelectorAll('.quick-amounts button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                amountInput.value = btn.dataset.amount;
+                convert();
+            });
+        });
+
+        document.querySelectorAll('.popular-tokens .pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                const symbol = pill.dataset.symbol;
+                const token = allTokens.find(t => t.symbol === symbol);
+                if (token) selectToken(token);
+                else {
+                    searchInput.value = symbol;
+                    searchTokens(symbol);
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                tokenList.classList.remove('show');
+                closeShareMenu();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+            }
+        });
+
+        // ================================================================
+        // INIT
+        // ================================================================
+        async function init() {
+            pendingUrlToken = applyUrlParams();
+            renderFavoritePills();
+            renderConvHistory();
+            updateAmountModeUI();
+            await Promise.all([loadTokens(), loadIdrRate()]);
+            setInterval(refreshPrices, REFRESH_MS);
+            setInterval(loadIdrRate, IDR_REFRESH_MS);
+            console.log('R Convert Official (Binance live via /api/ticker, kurs IDR live via /api/idr) loaded!');
+        }
+
+        init();
+    </script>
+</body>
+</html>
