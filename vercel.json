@@ -1,1 +1,13 @@
-{"functions":{"api/webhook.py":{"maxDuration":15}}}
+{
+  "functions": {
+    "api/webhook.py": {
+      "maxDuration": 15
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/Image/rconvertofficial.png",
+      "destination": "/api/logo"
+    }
+  ]
+}
