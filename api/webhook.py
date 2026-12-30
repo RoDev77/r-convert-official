@@ -446,9 +446,9 @@ def id_estimate(uid):
 def settings_keyboard(s, page="menu"):
     if page == "menu":
         rows = [
-            [{"text": "🏦 Primary Currencies Settings", "callback_data": "set:cur"}],
-            [{"text": "🛠 Functionality Settings", "callback_data": "set:func"}],
-            [{"text": "🌐 Language Settings", "callback_data": "set:lang"}],
+            [{"text": T(s, "cur").split("\n")[0], "callback_data": "set:cur"}],
+            [{"text": T(s, "func").split("\n")[0], "callback_data": "set:func"}],
+            [{"text": T(s, "lang").split("\n")[0], "callback_data": "set:lang"}],
             [{"text": "Delete", "callback_data": "del"}],
         ]
         text = T(s, "settings")
