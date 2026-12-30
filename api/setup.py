@@ -47,7 +47,10 @@ class handler(BaseHTTPRequestHandler):
             {
                 "commands": [
                     {"command": "start", "description": "Mulai / contoh pakai"},
-                    {"command": "convert", "description": "Konversi, contoh: /convert 0.5 BTC"},
+                    {"command": "settings", "description": "output currencies, language and triggers settings"},
+                    {"command": "c", "description": "chart of coin (/c btc)"},
+                    {"command": "id", "description": "show id and creation date (/id @username)"},
+                    {"command": "gas", "description": "gas ETH/BSC/Base/Ink"},
                     {"command": "help", "description": "Bantuan"},
                 ]
             }
