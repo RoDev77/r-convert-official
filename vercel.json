@@ -9,5 +9,6 @@
       "source": "/Image/rconvertofficial.png",
       "destination": "/api/logo"
     }
-  ]
+  ],
+  "cleanUrls": true
 }
