@@ -932,6 +932,29 @@
         ::-webkit-scrollbar-thumb:hover { background: #3a424d; }
         .fav-pill, .gainer-item, .loser-item { transition: background .15s ease, transform .15s ease; }
         .fav-pill:hover { transform: translateY(-1px); }
+
+        /* ===== LAYOUT MENYAMPING (desktop) ===== */
+        @media (min-width: 900px) {
+            body { padding: 28px 24px; align-items: center; }
+            .app { max-width: 1080px; }
+            .card {
+                display: grid;
+                grid-template-columns: 1.05fr .95fr;
+                column-gap: 28px;
+                align-items: start;
+                padding: 26px 28px;
+            }
+            .card-subtitle { grid-column: 1 / -1; }
+            .search-container, .token-list-container, .popular-tokens,
+            .ticker-card, .amount-input, .convert-btn, .error { grid-column: 1; }
+            .results { grid-column: 2; grid-row: 2 / span 4; align-self: stretch; }
+            .loading { grid-column: 2; }
+            .info-bar { grid-column: 2; }
+            .api-status { grid-column: 2; }
+            .history-section { grid-column: 2; }
+            .results { grid-template-columns: 1fr; }
+            .result-card.wide { grid-column: auto; }
+        }
     </style>
 </head>
 <body>
