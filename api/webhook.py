@@ -805,6 +805,9 @@ def handle_message(msg):
             mult = {"k": 1e3, "rb": 1e3, "ribu": 1e3, "jt": 1e6, "juta": 1e6, "m": 1e6}
             amount *= mult.get((m.group(2) or "").lower(), 1)
             symbol = m.group(3).upper()
+            if symbol == "ITA" and (m.group(2) or "").lower() == "k":
+                symbol = "KITA"
+                amount /= 1e3
             highlight = (m.group(4) or m.group(5) or "").lower() or None
         except ValueError:
             amount = None
