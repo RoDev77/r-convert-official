@@ -1497,6 +1497,25 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
             return tokens;
         }
 
+
+        async function addGamaKita(tokens) {
+            try {
+                const eth = (tokens.find(x => x.symbol === 'ETH') || {}).price || 0;
+                const r = await fetch('https://launch.gamatiles.com/api/tokens/0x11e9285d25d0a379df2ea44dce9804abd8a03333');
+                const d = await r.json();
+                const priceEth = parseFloat(d.price) || 0;
+                if (eth > 0 && priceEth > 0) {
+                    tokens.unshift({
+                        symbol: 'KITA',
+                        name: 'SwapKita V3 — Testnet Token on GAMA',
+                        price: priceEth * eth,
+                        changePercent: 0, high: priceEth * eth, low: priceEth * eth, quoteVolume: 0
+                    });
+                }
+            } catch (e) {}
+            return tokens;
+        }
+
         function isValidToken(t) {
             return t.symbol.length > 0 && !isNaN(t.price) && t.price > 0;
         }
@@ -1570,7 +1589,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
             convertBtn.disabled = true;
 
             try {
-                allTokens = await fetchBinanceTokens();
+                allTokens = await addGamaKita(await fetchBinanceTokens());
                 tokenCount.textContent = `${allTokens.length} token available`;
                 eurUsdtRate = (allTokens.find(t => t.symbol === 'EUR') || {}).price || null;
 
@@ -1595,7 +1614,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
         // ================================================================
         async function refreshPrices() {
             try {
-                allTokens = await fetchBinanceTokens();
+                allTokens = await addGamaKita(await fetchBinanceTokens());
                 tokenCount.textContent = `${allTokens.length} token available`;
                 eurUsdtRate = (allTokens.find(t => t.symbol === 'EUR') || {}).price || null;
 
