@@ -449,7 +449,15 @@ def chart_photo(chat_id, symbol, reply_to=None, interval="1h", limit=48, s=None)
             "borderColor": "#16c784" if change >= 0 else "#ea3943",
             "pointRadius": 0, "borderWidth": 2,
         }]},
-        "options": {"title": {"display": True, "text": f"{symbol}/USDT"}},
+        "options": {
+            "title": {"display": True, "text": f"{symbol}/USDT"},
+            "scales": {"yAxes": [{
+                "ticks": {
+                    "suggestedMin": min(closes) - (max(closes) - min(closes) or max(closes) * 0.01) * 0.15,
+                    "suggestedMax": max(closes) + (max(closes) - min(closes) or max(closes) * 0.01) * 0.15,
+                }
+            }]},
+        },
     }
     url = "https://quickchart.io/chart?w=900&h=500&c=" + urllib.parse.quote(json.dumps(cfg))
     arrow = "▲" if change >= 0 else "▼"
