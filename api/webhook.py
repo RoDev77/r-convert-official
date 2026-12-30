@@ -615,7 +615,7 @@ def handle_message(msg):
     if amount is not None and symbol and symbol not in TZMAP:
         lines = convert_lines(amount, symbol, s)
         if lines:
-            send(chat_id, "<pre>" + "\n".join(lines) + "</pre>", msg_id,
+            send(chat_id, "<pre>" + "\n".join(lines) + "</pre>\n<i>Real-time price from Binance · automatically updated</i>", msg_id,
                  convert_keyboard(symbol, amount))
             return
         if is_private:
