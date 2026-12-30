@@ -1675,7 +1675,7 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
                 html += `
                     <div class="token-item" data-symbol="${token.symbol}">
                         <div class="token-item-left">
-                            <span class="mini-avatar" style="background:${getAvatarColor(token.symbol)}">${token.symbol.charAt(0)}<span class="avatar-icon-layer"><img src="${getIconUrl(token.symbol)}" alt="" loading="lazy" onerror="handleIconError(this, '${token.symbol}')"></span></span>
+                            <span class="mini-avatar" style="background:${token.symbol === 'KITA' ? 'transparent' : getAvatarColor(token.symbol)}">${token.symbol.charAt(0)}<span class="avatar-icon-layer" style="background:${token.symbol === 'KITA' ? 'transparent' : '#F5F5F5'}"><img src="${token.symbol === 'KITA' ? '/api/kita-logo' : getIconUrl(token.symbol)}" alt="" loading="lazy" onerror="handleIconError(this, '${token.symbol}')"></span></span>
                             <div class="token-item-text">
                                 <span class="name">${token.name}</span>
                                 <span class="symbol">${token.symbol}</span>
@@ -1941,7 +1941,8 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
             const prevPrice = previousPrices[token.symbol];
 
             tokenAvatarLetter.textContent = token.symbol.charAt(0);
-            tokenAvatar.style.background = getAvatarColor(token.symbol);
+            tokenAvatar.style.background = token.symbol === 'KITA' ? 'transparent' : getAvatarColor(token.symbol);
+            tokenAvatarIconLayer.style.background = token.symbol === 'KITA' ? 'transparent' : '#F5F5F5';
             tokenAvatarIconLayer.style.display = 'flex'; // reset in case previous token's icon failed
             tokenAvatarIcon.dataset.fallback = '0';
             tokenAvatarIcon.onerror = function () { handleIconError(tokenAvatarIcon, token.symbol); };
