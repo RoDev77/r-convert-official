@@ -39,21 +39,18 @@ a{color:var(--gold)}
     <ul>
       <li><b>Stored on your device:</b> your conversion history and favourite tokens are saved in your browser's local storage so they are still there when you return. This data never leaves your device, and you can erase it at any time by clearing your browser's site data.</li>
       <li><b>Price data:</b> prices are fetched through our server from Binance's public market data and Indodax's public USDT/IDR rate. These requests contain no personal information about you.</li>
-      <li><b>Hosting logs:</b> our hosting provider (Vercel) automatically records standard technical logs, such as IP address, browser type, and pages requested, for security and reliability. We do not use these logs to identify or profile visitors.</li>
+      <li><b>Hosting logs:</b> our hosting provider automatically records standard technical logs, such as IP address, browser type, and pages requested, for security and reliability. We do not use these logs to identify or profile visitors.</li>
     </ul>
 
     <h2>Telegram Bot</h2>
     <p>When you use @rconvertofficialbot in a private chat or a group, Telegram delivers your messages to our server so the bot can reply. Specifically:</p>
     <ul>
       <li><b>Messages:</b> conversion requests and commands (for example <code>0.01 BNB TO IDR</code>, <code>/settings</code>, <code>/c btc</code>) are processed in memory to generate the reply. Message contents are not stored after the reply is sent.</li>
-      <li><b>Chat settings:</b> your per-chat preferences — output currencies, enabled functions, and language — are stored together with the Telegram chat ID in our database (Google Firestore) so the bot remembers them. No message history is kept with these settings.</li>
+      <li><b>Chat settings:</b> your per-chat preferences — output currencies, enabled functions, and language — are stored together with the Telegram chat ID in our database so the bot remembers them. No message history is kept with these settings.</li>
       <li><b>Wallet addresses:</b> if you send a public EVM or Solana address, the bot looks up its public on-chain balance and replies. The address is not stored. Never send a seed phrase or private key — the bot will never ask for one.</li>
       <li><b>Groups:</b> in group chats the bot only reads messages that match its conversion format or commands. Other group messages are ignored.</li>
     </ul>
     <p>Your use of Telegram itself is governed by <a href="https://telegram.org/privacy">Telegram's Privacy Policy</a>.</p>
-
-    <h2>Third-Party Services</h2>
-    <p>To operate, we rely on: Vercel (hosting), Google Firestore (bot chat settings), Binance and Indodax (public price data), and Telegram (bot platform). Each processes data under its own privacy policy. Price information is provided for reference only and is not financial advice.</p>
 
     <h2>Data Retention and Your Choices</h2>
     <ul>
