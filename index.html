@@ -1926,7 +1926,11 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
         // ================================================================
         function applyUrlParams() {
             const params = new URLSearchParams(location.search);
-            const tokenSym = params.get('token');
+            let tokenSym = params.get('token');
+            if (!tokenSym) {
+                const seg = location.pathname.replace(/^\//, '');
+                if (/^[a-zA-Z]{2,15}$/.test(seg) && seg.toLowerCase() !== 'privacy') tokenSym = seg;
+            }
             const amt = params.get('amount');
             const mode = params.get('mode');
             if (mode === 'reverse') reverseMode = true;
