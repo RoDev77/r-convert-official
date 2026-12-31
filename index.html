@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-season="normal">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +21,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* Tema New Year: aktif otomatis 27 Des-2 Jan (tanggal lokal perangkat). */
+(function(){var n=new Date(),m=n.getMonth()+1,d=n.getDate();
+document.documentElement.setAttribute('data-season',((m===12&&d>=27)||(m===1&&d<=2))?'newyear':'normal');})();
+</script>
     <style>
         :root {
             --bn-bg: #0B0E11;
@@ -1061,9 +1066,49 @@ button:focus-visible, .pill:focus-visible { outline: 2px solid var(--bn-yellow);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== NEW YEAR THEME (27 Des-2 Jan) ===== */
+.newyear-greeting{display:none}
+html[data-season="newyear"] body{
+  background:
+    radial-gradient(700px 380px at 12% -80px, rgba(124,58,237,.28), transparent 65%),
+    radial-gradient(700px 380px at 88% -80px, rgba(34,211,238,.18), transparent 65%),
+    radial-gradient(900px 420px at 50% -160px, rgba(216,182,118,.22), transparent 65%),
+    radial-gradient(600px 500px at 100% 100%, rgba(190,24,93,.12), transparent 65%),
+    var(--bn-bg,#08070A);
+}
+html[data-season="newyear"] .newyear-fx{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85;
+  background-image:
+    radial-gradient(circle,#fde68a 1.6px,transparent 1.8px),
+    radial-gradient(circle,#c4b5fd 1.4px,transparent 1.6px),
+    radial-gradient(circle,#67e8f9 1.3px,transparent 1.5px),
+    radial-gradient(circle,#f9a8d4 1.2px,transparent 1.4px);
+  background-size:190px 190px,260px 260px,330px 330px,430px 430px;
+  background-position:20px 30px,120px 90px,60px 170px,210px 40px;
+  animation:newyearTwinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes newyearTwinkle{from{opacity:.45}to{opacity:.95}}
+html[data-season="newyear"] .app,html[data-season="newyear"] main{position:relative;z-index:1}
+html[data-season="newyear"] .newyear-greeting{
+  display:flex;justify-content:center;align-items:center;gap:8px;
+  margin:0 auto 16px;padding:8px 18px;width:fit-content;max-width:100%;
+  border:1px solid rgba(253,230,138,.45);border-radius:999px;
+  background:linear-gradient(92deg,rgba(124,58,237,.28),rgba(216,182,118,.18),rgba(34,211,238,.18));
+  color:#F6E4B8;font:700 19px var(--serif,'Cormorant Garamond',Georgia,serif);
+  letter-spacing:.4px;text-align:center;
+  box-shadow:0 0 34px rgba(124,58,237,.22),0 0 26px rgba(216,182,118,.14);
+}
+html[data-season="newyear"] .card{
+  box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 70px rgba(124,58,237,.16),0 0 44px rgba(216,182,118,.10);
+}
+html[data-season="newyear"] .brand-live{border-color:rgba(253,230,138,.5)}
     </style>
 </head>
 <body>
+    <div class="newyear-fx" aria-hidden="true"></div>
+        <div class="newyear-greeting">🎆 Happy New Year <span class="newyear-year">2027</span> 🎆</div>
+        <script>(function(){var n=new Date();document.querySelectorAll('.newyear-year').forEach(function(e){e.textContent=n.getMonth()===11?n.getFullYear()+1:n.getFullYear();});})();</script>
     <div class="app">
         <!-- Topbar -->
         <div class="topbar">
